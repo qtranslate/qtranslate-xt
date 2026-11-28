@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
 add_action( 'qtranslate_update_settings', 'qtranxf_slugs_update_settings' );
 add_action( 'qtranslate_configuration', 'qtranxf_slugs_show_settings_page' );

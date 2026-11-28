@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
 require_once QTRANSLATE_DIR . '/src/modules/admin_module.php';
 require_once QTRANSLATE_DIR . '/src/modules/module_state.php';
