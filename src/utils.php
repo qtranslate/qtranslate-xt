@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Use of this function prevents xgettext, poedit and other translating parsers from including the string that does not need translation.
  */
 function qtranxf_translate_wp( $string ): ?string {
-    return __( $string );
+    return __( $string ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText,WordPress.WP.I18n.LowLevelTranslationFunction -- Intentional: dynamic string translated with the default domain.
 }
 
 /**

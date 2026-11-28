@@ -874,7 +874,8 @@ class QTX_Module_Slugs {
     public function blog_names( $blogs ) {
 
         foreach ( $blogs as $blog ) {
-            $blog->blogname = __( $blog->blogname );
+            // The blog name is a dynamic string, deliberately translated with the default WordPress text domain.
+            $blog->blogname = __( $blog->blogname ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
         }
 
         return $blogs;
@@ -1120,6 +1121,7 @@ class QTX_Module_Slugs {
         }
 
         if ( $link ) {
+            // translators: %s: name of the category.
             $chain .= '<a href="' . get_category_link( $parent->term_id ) . '" title="' . esc_attr( sprintf( __( "View all posts in %s", "qts" ), $parent->name ) ) . '">' . $name . '</a>' . $separator;
         } else {
             $chain .= $name . $separator;

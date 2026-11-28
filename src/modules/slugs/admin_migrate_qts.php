@@ -27,7 +27,8 @@ function qtranxf_slugs_check_migrate_qts(): string {
         $esc_prefix = str_replace( '_', '\_', $prefix );  // Escape '_' against LIKE wildcards.
         $results    = $wpdb->get_var( "SELECT count(*) FROM  $table WHERE meta_key LIKE '$esc_prefix%'" );
         if ( $results ) {
-            $msg[] = sprintf( __( "Found %d slugs from $table.", 'qtranslate' ), $results );
+            // translators: %1$d: number of slugs, %2$s: name of the database table.
+            $msg[] = sprintf( __( 'Found %d slugs from %s.', 'qtranslate' ), $results, $table );
         }
     };
 
@@ -68,6 +69,7 @@ function qtranxf_slugs_migrate_qts_meta( bool $db_commit ): string {
 
         $count_qts = $wpdb->get_var( "SELECT count(*) FROM  $table WHERE meta_key LIKE '$old_esc%'" );
         if ( ! $count_qts ) {
+            // translators: %s: name of the database table.
             $msg[] = sprintf( __( "No slugs to migrate from %s.", 'qtranslate' ), $table );
 
             return;
@@ -76,14 +78,18 @@ function qtranxf_slugs_migrate_qts_meta( bool $db_commit ): string {
         $id_to_delete = "SELECT DISTINCT($colid) FROM $table WHERE meta_key LIKE '$old_esc%'";
         if ( $db_commit ) {
             $results = $wpdb->query( "DELETE FROM $table WHERE meta_key LIKE '$new_esc%' AND $colid in ( SELECT * FROM ( $id_to_delete ) as M )" );
+            // translators: %1$d: number of slugs, %2$s: name of the database table, %3$s: meta key prefix.
             $msg[]   = sprintf( __( "Deleted %d slugs from %s (%s).", 'qtranslate' ), $results ?: 0, $table, $new_prefix );
             // Rename meta keys.
             $results = $wpdb->query( "UPDATE $table SET meta_key = REPLACE(meta_key, '$old_prefix', '$new_prefix') WHERE meta_key LIKE '$old_esc%'" );
+            // translators: %1$d: number of slugs, %2$s: name of the database table, %3$s: meta key prefix.
             $msg[]   = sprintf( __( "Migrated %d slugs from %s (%s).", 'qtranslate' ), $results ?: 0, $table, $old_prefix );
         } else {
             // Dry-run mode: show how many slugs are to be deleted and migrated, no change in DB.
             $results = $wpdb->get_var( "SELECT count(*) FROM  $table WHERE meta_key LIKE '$new_esc%' AND $colid in ($id_to_delete)" );
+            // translators: %1$d: number of slugs, %2$s: name of the database table, %3$s: meta key prefix.
             $msg[]   = sprintf( __( "Deleted %d slugs from %s (%s).", 'qtranslate' ), $results ?: 0, $table, $new_prefix );
+            // translators: %1$d: number of slugs, %2$s: name of the database table, %3$s: meta key prefix.
             $msg[]   = sprintf( __( "Migrated %d slugs from %s (%s).", 'qtranslate' ), $count_qts, $table, $old_prefix );
         }
     };
@@ -116,6 +122,7 @@ function qtranxf_slugs_migrate_qts_options( bool $db_commit ): string {
         if ( $db_commit ) {
             delete_option( QTX_OPTIONS_MODULE_SLUGS );
         }
+        // translators: %d: number of types.
         $msg[] = sprintf( __( "Deleted %d types from options.", 'qtranslate' ), count( $old_options ) );
     }
 
@@ -135,6 +142,7 @@ function qtranxf_slugs_migrate_qts_options( bool $db_commit ): string {
             flush_rewrite_rules();
         }
     }
+    // translators: %d: number of types.
     $msg[] = sprintf( __( "Migrated %d types from options.", 'qtranslate' ), count( $new_options ) );
 
     return implode( '<br/>', $msg );
