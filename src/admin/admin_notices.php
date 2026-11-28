@@ -229,7 +229,8 @@ function qtranx_admin_deprecated_settings(): array {
 
     $deprecated_custom_fields = function ( $custom_fields ) {
         foreach ( $custom_fields as $field ) {
-            if ( str_contains( $field, '[' ) || str_contains( str_replace( "&lt;", "<", $field ), '<' ) ) {
+            // Not str_contains(), which requires WP 5.9 (polyfill) while the minimum supported version is WP 5.0.
+            if ( strpos( $field, '[' ) !== false || strpos( str_replace( "&lt;", "<", $field ), '<' ) !== false ) {
                 return true;
             }
         }
