@@ -18,7 +18,7 @@
  * GitHub Plugin URI: https://github.com/qtranslate/qtranslate-xt/
  */
 /* Unused keywords (as described in https://codex.wordpress.org/Writing_a_Plugin):
- * Network: Optional. Whether the plugin can only be activated network wide. Example: true
+ * "Network" header: Optional. Whether the plugin can only be activated network wide. Example: true
  */
 /*
 	Copyright 2019-2023 qTranslate Community
@@ -46,7 +46,7 @@
  * to find out which functions are safe to use in the 3rd-party integration.
  * Avoid accessing internal variables directly, as they are subject to be re-designed at any time.
 */
-if ( ! function_exists( 'add_filter' ) ) {
+if ( ! defined( 'ABSPATH' ) ) {
     header( 'Status: 403 Forbidden' );
     header( 'HTTP/1.1 403 Forbidden' );
     exit();

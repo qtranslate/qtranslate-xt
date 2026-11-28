@@ -1,4 +1,8 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
 require_once QTRANSLATE_DIR . '/src/modules/module_loader.php';
 
 function qtranxf_detect_language( array &$url_info ) {

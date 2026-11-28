@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
 /**
  * @deprecated Legacy hook for `init` action, to be removed in next major release.
