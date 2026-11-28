@@ -128,7 +128,7 @@ function qtranxf_add_row_migrate( string $nm, string $plugin, ?array $args = nul
     $href = $args['href'] ?? 'https://wordpress.org/plugins/' . $plugin;
     ?>
     <tr id="qtranslate-<?php echo $plugin; ?>">
-        <th scope="row"><?php _e( 'Plugin' ) ?> <a href="<?php echo $href; ?>/" target="_blank"><?php echo $nm; ?></a>
+        <th scope="row"><?php _e( 'Plugin' ) // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- Intentional: core string translated by WordPress. ?> <a href="<?php echo $href; ?>/" target="_blank"><?php echo $nm; ?></a>
         </th>
         <td>
             <?php
