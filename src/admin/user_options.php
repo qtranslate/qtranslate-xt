@@ -20,7 +20,7 @@ function qtranxf_show_extra_profile_fields( WP_User $user ): void {
                     <input type="checkbox" value="1" name="qtranslate_highlight_enabled"
                            id="qtranslate_highlight_enabled" <?php checked( ! get_user_meta( $user->ID, 'qtranslate_highlight_disabled', true ) ) ?> />
                     <span
-                        class="description"><?php printf( __( 'The way the translatable fields are highlighted is configured with global option %s.', 'qtranslate' ), '"<a href="' . admin_url( '/options-general.php?page=qtranslate-xt#option_lsb_style' ) . '">' . __( 'Highlight Style', 'qtranslate' ) . '</a>"' ) ?></span>
+                        class="description"><?php printf( /* translators: %s: link to the global option. */ __( 'The way the translatable fields are highlighted is configured with global option %s.', 'qtranslate' ), '"<a href="' . admin_url( '/options-general.php?page=qtranslate-xt#option_lsb_style' ) . '">' . __( 'Highlight Style', 'qtranslate' ) . '</a>"' ) ?></span>
                 </td>
             </tr>
         </table>

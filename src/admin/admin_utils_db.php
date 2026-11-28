@@ -307,6 +307,7 @@ function qtranxf_split_database_file( string $ifp, array $languages_to_keep ): s
     $errors = $q_config['url_info']['errors'];
     $ifh    = fopen( $ifp, 'r' );
     if ( ! $ifh ) {
+        // translators: %s: file path.
         $errors[] = sprintf( __( 'Failed to open input database file "%s"', 'qtranslate' ), $ifp );
 
         return '';
@@ -321,6 +322,7 @@ function qtranxf_split_database_file( string $ifp, array $languages_to_keep ): s
     $dfh = fopen( $dfp, 'w' );
     if ( ! $dfh ) {
         fclose( $ifh );
+        // translators: %s: file path.
         $errors[] = sprintf( __( 'Failed to open output database file "%s"', 'qtranslate' ), $dfp );
 
         return '';
@@ -338,6 +340,7 @@ function qtranxf_split_database_file( string $ifp, array $languages_to_keep ): s
         if ( ! $mfh ) {
             fclose( $ifh );
             fclose( $dfh );
+            // translators: %s: file path.
             $errors[] = sprintf( __( 'Failed to open output database file "%s"', 'qtranslate' ), $mfp );
 
             return '';
@@ -370,6 +373,7 @@ function qtranxf_split_database_file( string $ifp, array $languages_to_keep ): s
                             }
                             fclose( $file['fh'] );
                         }
+                        // translators: %s: file path.
                         $errors[] = sprintf( __( 'Failed to open output database file "%s"', 'qtranslate' ), $lfp );
 
                         return '';
@@ -417,6 +421,7 @@ function qtranxf_split_database_file( string $ifp, array $languages_to_keep ): s
         $fns = PHP_EOL . '<br/>' . $mfp . $fns;
     }
 
+    // translators: %1$s: number of multilingual strings, %2$s: list of resulting files.
     return sprintf( __( 'The database file provided has been split as requested. Number of multilingual strings found is %s. The result files are:%s', 'qtranslate' ), $cnt, $fns );
 }
 
@@ -508,6 +513,7 @@ function qtranxf_db_clean_terms(): string {
             } else {
                 $errs = array( __( 'Term configuration is inconsistent.', 'qtranslate' ) );
             }
+            // translators: %1$s: term name, %2$d: term ID, %3$s: error messages.
             $messages[] = sprintf( __( 'Term "%s" (id=%d) cannot be loaded and is left untouched. Error message on load was:%s', 'qtranslate' ), $nm, $id, '<br/>' . PHP_EOL . '"' . implode( '"<br/>"' . PHP_EOL, $errs ) . '"' ) . '<br/>';
             continue;
         } else {
@@ -573,6 +579,7 @@ function qtranxf_db_clean_terms(): string {
         foreach ( $ts as $lng => $val ) {
             $ts_new[] = $lng . ' => "' . esc_html( $val ) . '"';
         }
+        // translators: %1$s: term name, %2$d: term ID, %3$s: original value, %4$s: new value.
         $msgs[] = sprintf( __( 'Term "%s" (id=%d) has been modified from:%sto:%s', 'qtranslate' ), esc_html( $nm ), $id
             , '<br/>' . PHP_EOL . '"' . esc_html( $nm_cur ) . '" => { ' . implode( ', ', $ts_old ) . ' }<br/>' . PHP_EOL
             , '<br/>' . PHP_EOL . '"' . esc_html( $nm ) . '" => { ' . implode( ', ', $ts_new ) . ' }<br/>' . PHP_EOL

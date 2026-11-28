@@ -83,7 +83,7 @@ class QTX_Admin_Settings {
         <?php else: ?>
             <h2><?php _e( 'Language Management (qTranslate-XT Configuration)', 'qtranslate' ) ?></h2>
             <p class="qtranxs_heading" style="font-size: small">
-                <?php printf( __( 'For help on how to configure qTranslate correctly, take a look at the <a href="%1$s">qTranslate FAQ</a> and the <a href="%2$s">Support Forum</a>.', 'qtranslate' ),
+                <?php printf( /* translators: %1$s: URL of the FAQ, %2$s: URL of the support forum. */ __( 'For help on how to configure qTranslate correctly, take a look at the <a href="%1$s">qTranslate FAQ</a> and the <a href="%2$s">Support Forum</a>.', 'qtranslate' ),
                     'https://github.com/qtranslate/qtranslate-xt/wiki/FAQ',
                     'https://github.com/qTranslate/qtranslate-xt/issues' );
                 ?>
@@ -131,6 +131,7 @@ class QTX_Admin_Settings {
                     <input name="language_code" id="language_code" type="text" value="<?php echo $language_code; ?>"
                            size="3" maxlength="3"/>
                     <p class="qtranxs-notes"><?php
+                        // translators: %s: URL of the ISO 639 reference.
                         printf( __( 'Language <a href="%s">ISO 639 code</a>, two-letter (ISO 639-1) or three-letter (ISO 639-2 and 639-3), lower case. (Examples: en, fr, zh, nds)', 'qtranslate' ), 'https://en.wikipedia.org/wiki/ISO_639' );
                         echo '<br/>';
                         echo __( 'The language code is used in language tags and in URLs. The code may be arbitrary chosen by site owner, although it is preferable to use already commonly accepted code if available. Once a language code is created and entries for this language are made, it is difficult to change it, please make a careful decision.', 'qtranslate' )
@@ -192,7 +193,7 @@ class QTX_Admin_Settings {
                     <input name="language_locale_html" id="language_locale_html" type="text"
                            value="<?php echo $language_locale_html; ?>"/>
                     <p class="qtranxs-notes">
-                        <?php printf( __( 'Locale to be used in browser at front-end to set %s HTML attributes to specify alternative languages on a page. If left empty, then "%s" is used by default.', 'qtranslate' ), '"hreflang"', __( 'Language Code', 'qtranslate' ) ) ?>
+                        <?php printf( /* translators: %1$s: HTML attribute name, %2$s: label of the language code field. */ __( 'Locale to be used in browser at front-end to set %s HTML attributes to specify alternative languages on a page. If left empty, then "%s" is used by default.', 'qtranslate' ), '"hreflang"', __( 'Language Code', 'qtranslate' ) ) ?>
                         <br/>
                     </p>
                 </div>
@@ -200,14 +201,14 @@ class QTX_Admin_Settings {
                     <label for="language_date_format"><?php _e( 'Date Format', 'qtranslate' ) ?><br/></label>
                     <input name="language_date_format" id="language_date_format" type="text"
                            value="<?php echo $language_date_format; ?>"/>
-                    <p class="qtranxs-notes"><?php printf( __( 'Depending on your Date / Time Conversion Mode, you can either enter a <a href="%s">strftime</a> (use %s for day suffix) or <a href="%s">date</a> format. This field is optional. (Example: %s)', 'qtranslate' ),
+                    <p class="qtranxs-notes"><?php printf( /* translators: %1$s: URL of the strftime documentation, %2$s: day suffix placeholder, %3$s: URL of the date documentation, %4$s: example format. */ __( 'Depending on your Date / Time Conversion Mode, you can either enter a <a href="%s">strftime</a> (use %s for day suffix) or <a href="%s">date</a> format. This field is optional. (Example: %s)', 'qtranslate' ),
                             'https://www.php.net/manual/function.strftime.php', '%q', 'https://www.php.net/manual/function.date.php', '%A %B %e%q, %Y' ) ?></p>
                 </div>
                 <div class="form-field">
                     <label for="language_time_format"><?php _e( 'Time Format', 'qtranslate' ) ?><br/></label>
                     <input name="language_time_format" id="language_time_format" type="text"
                            value="<?php echo $language_time_format; ?>"/>
-                    <p class="qtranxs-notes"><?php printf( __( 'Depending on your Date / Time Conversion Mode, you can either enter a <a href="%s">strftime</a> or <a href="%s">date</a> format. This field is optional. (Example: %s)', 'qtranslate' ),
+                    <p class="qtranxs-notes"><?php printf( /* translators: %1$s: URL of the strftime documentation, %2$s: URL of the date documentation, %3$s: example format. */ __( 'Depending on your Date / Time Conversion Mode, you can either enter a <a href="%s">strftime</a> or <a href="%s">date</a> format. This field is optional. (Example: %s)', 'qtranslate' ),
                             'https://www.php.net/manual/function.strftime.php', 'https://www.php.net/manual/function.date.php', '%I:%M %p' ) ?></p>
                 </div>
                 <div class="form-field">
@@ -219,6 +220,7 @@ class QTX_Admin_Settings {
                         <br/>
                         <?php _e( '%LANG:&lt;normal_separator&gt;:&lt;last_separator&gt;% generates a list of languages separated by &lt;normal_separator&gt; except for the last one, where &lt;last_separator&gt; will be used instead.', 'qtranslate' );
                         echo ' ';
+                        // translators: %1$s: link to CLDR, %2$s: example message, %3$s: file extension, %4$s: link to the language names folder, %5$s: opening link tag, %6$s: closing link tag, %7$s: file extension.
                         printf( __( 'The language names substituted into the list of available languages are shown translated in the active language. The nominative form of language names is used as it is fetched from %s may not fit the grammar rules of your language. It is then advisable to include quotes in this message like this "%s". Alternatively you may modify "%s" files in folder "%s" with names that fit your grammar rules. Please, %scontact the development team%s, if you decide to modify "%s" files.', 'qtranslate' ), '<a href="https://unicode.org/Public/cldr/latest" title="Unicode Common Locale Data Repository" target="_blank" tabindex="-1">CLDR</a>', 'Sorry, this entry is only available in "%LANG:", ":" and "%".', '.po', '<a href="https://github.com/qtranslate/qtranslate-xt/tree/master/lang/language-names" target="_blank" tabindex="-1">/lang/language-names/</a>', '<a href="https://github.com/qtranslate/qtranslate-xt/issues" target="_blank" tabindex="-1">', '</a>', '.po' );
                         ?>
                     </p>
@@ -253,8 +255,9 @@ class QTX_Admin_Settings {
         </p>
         <h3 class="heading"><?php _e( 'Configuration Inspector', 'qtranslate' ) ?></h3>
         <p class="qtranxs_explanation">
-            <?php printf( __( 'Review a combined JSON-encoded configuration as loaded from options %s and %s, as well as from the theme and other plugins via filters %s and %s.', 'qtranslate' ), '"' . __( 'Configuration Files', 'qtranslate' ) . '"', '"' . __( 'Custom Configuration', 'qtranslate' ) . '"', '"qtranslate_admin_config"', '"qtranslate_front_config"' );
+            <?php printf( /* translators: %1$s: option name, %2$s: option name, %3$s: filter name, %4$s: filter name. */ __( 'Review a combined JSON-encoded configuration as loaded from options %s and %s, as well as from the theme and other plugins via filters %s and %s.', 'qtranslate' ), '"' . __( 'Configuration Files', 'qtranslate' ) . '"', '"' . __( 'Custom Configuration', 'qtranslate' ) . '"', '"qtranslate_admin_config"', '"qtranslate_front_config"' );
             echo ' ';
+            // translators: %1$s: opening link tag, %2$s: closing link tag.
             printf( __( 'Please, read %sIntegration Guide%s for more information.', 'qtranslate' ), '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/Integration-Guide" target="_blank">', '</a>' ); ?></p>
         <p class="qtranxs_explanation">
             <textarea class="widefat" rows="30">
@@ -262,7 +265,7 @@ class QTX_Admin_Settings {
             </textarea>
         </p>
         <p class="qtranxs-notes">
-            <?php printf( __( 'Note to developers: ensure that front-end filter %s is also active on admin side, otherwise the changes it makes will not show up here. Having this filter active on admin side does not affect admin pages functionality, except this field.', 'qtranslate' ), '"qtranslate_front_config"' ) ?>
+            <?php printf( /* translators: %s: filter name. */ __( 'Note to developers: ensure that front-end filter %s is also active on admin side, otherwise the changes it makes will not show up here. Having this filter active on admin side does not affect admin pages functionality, except this field.', 'qtranslate' ), '"qtranslate_front_config"' ) ?>
         </p>
         <p class="qtranxs-notes">
             <a href="<?php echo $this->options_uri . '#integration' ?>"><?php _e( 'back to configuration page', 'qtranslate' ) ?></a>
@@ -293,7 +296,7 @@ class QTX_Admin_Settings {
         <h2 class="nav-tab-wrapper">
             <?php foreach ( $admin_sections as $slug => $name ) : ?>
                 <a class="nav-tab" href="#<?php echo $slug ?>"
-                   title="<?php printf( __( 'Click to switch to %s', 'qtranslate' ), $name ) ?>"><?php echo $name ?></a>
+                   title="<?php printf( /* translators: %s: language name. */ __( 'Click to switch to %s', 'qtranslate' ), $name ) ?>"><?php echo $name ?></a>
             <?php endforeach; ?>
         </h2>
         <form id="qtranxs-configuration-form" action="<?php echo $this->options_uri; ?>" method="post">
@@ -352,6 +355,7 @@ class QTX_Admin_Settings {
                         <p class="qtranxs-notes"><?php
                             $url = get_bloginfo( 'url' );
                             $url = qtranxf_convertURL( $url, $q_config['default_language'], true );
+                            // translators: %s: URL of the site.
                             printf( __( 'Choose the default language of your blog. This is the language which will be shown on %s. You can also change the order the languages by clicking on the arrows above.', 'qtranslate' ), $url ) ?></p>
                     </fieldset>
                 </td>
@@ -364,14 +368,14 @@ class QTX_Admin_Settings {
                         <label title="Pre-Path Mode">
                             <input type="radio" name="url_mode"
                                    value="<?php echo QTX_URL_PATH; ?>" <?php checked( $url_mode, QTX_URL_PATH );
-                            disabled( $permalink_is_query ) ?> /> <?php echo sprintf( __( 'Use Pre-Path Mode (puts %s in front of URL)', 'qtranslate' ), '/' . ( $q_config['language'] ?? 'en' ) . '/' ) . '. ' . __( 'SEO friendly.', 'qtranslate' ) . ' [' . __( 'Default', 'qtranslate' ) . ']';
+                            disabled( $permalink_is_query ) ?> /> <?php echo sprintf( /* translators: %s: example URL path of the language. */ __( 'Use Pre-Path Mode (puts %s in front of URL)', 'qtranslate' ), '/' . ( $q_config['language'] ?? 'en' ) . '/' ) . '. ' . __( 'SEO friendly.', 'qtranslate' ) . ' [' . __( 'Default', 'qtranslate' ) . ']';
                             if ( $permalink_is_query ) {
                                 echo ' ' . __( 'Requires a permalink structure without query string or index.php (not Plain).', 'qtranslate' );
                             } ?>
                         </label><br/>
                         <label title="Pre-Domain Mode">
                             <input type="radio" name="url_mode"
-                                   value="<?php echo QTX_URL_DOMAIN; ?>" <?php checked( $url_mode, QTX_URL_DOMAIN ) ?> /> <?php echo sprintf( __( 'Use Pre-Domain Mode (%s)', 'qtranslate' ), 'https://' . ( $q_config['language'] ?? 'en' ) . '.yoursite.com' ) . '. ' . __( 'You will need to configure DNS sub-domains on your site.', 'qtranslate' ) ?>
+                                   value="<?php echo QTX_URL_DOMAIN; ?>" <?php checked( $url_mode, QTX_URL_DOMAIN ) ?> /> <?php echo sprintf( /* translators: %s: example URL domain of the language. */ __( 'Use Pre-Domain Mode (%s)', 'qtranslate' ), 'https://' . ( $q_config['language'] ?? 'en' ) . '.yoursite.com' ) . '. ' . __( 'You will need to configure DNS sub-domains on your site.', 'qtranslate' ) ?>
                         </label><br/>
                         <label title="Per-Domain Mode">
                             <input type="radio" name="url_mode"
@@ -379,7 +383,7 @@ class QTX_Admin_Settings {
                         </label><br/>
                         <label title="Query Mode">
                             <input type="radio" name="url_mode"
-                                   value="<?php echo QTX_URL_QUERY; ?>" <?php checked( $url_mode, QTX_URL_QUERY ) ?> /> <?php echo sprintf( __( 'Use Query Mode (%s)', 'qtranslate' ), '?lang=' . ( $q_config['language'] ?? 'en' ) ) . '. ' . __( 'Most SEO unfriendly, not recommended.', 'qtranslate' ) ?>
+                                   value="<?php echo QTX_URL_QUERY; ?>" <?php checked( $url_mode, QTX_URL_QUERY ) ?> /> <?php echo sprintf( /* translators: %s: example URL query of the language. */ __( 'Use Query Mode (%s)', 'qtranslate' ), '?lang=' . ( $q_config['language'] ?? 'en' ) ) . '. ' . __( 'Most SEO unfriendly, not recommended.', 'qtranslate' ) ?>
                         </label><br/>
                     </fieldset>
                     <?php
@@ -417,7 +421,7 @@ class QTX_Admin_Settings {
             <tr>
                 <th scope="row"><?php _e( 'Untranslated Content', 'qtranslate' ) ?></th>
                 <td>
-                    <p class="qtranxs_explanation"><?php printf( __( 'The choices below define how to handle untranslated content at front-end of the site. A content of a page or a post is considered untranslated if the main text (%s) is empty for a given language, regardless of other fields like title, excerpt, etc. All three options are independent of each other.', 'qtranslate' ), 'post_content' ) ?></p>
+                    <p class="qtranxs_explanation"><?php printf( /* translators: %s: name of the post field. */ __( 'The choices below define how to handle untranslated content at front-end of the site. A content of a page or a post is considered untranslated if the main text (%s) is empty for a given language, regardless of other fields like title, excerpt, etc. All three options are independent of each other.', 'qtranslate' ), 'post_content' ) ?></p>
                     <br/>
                     <label for="hide_untranslated">
                         <input type="checkbox" name="hide_untranslated" id="hide_untranslated"
@@ -426,14 +430,14 @@ class QTX_Admin_Settings {
                     <br/>
                     <p class="qtranxs-notes"><?php _e( 'When checked, posts will be hidden if the content is not available for the selected language. If unchecked, a message will appear showing all the languages the content is available in.', 'qtranslate' ) ?>
                         <?php _e( 'The message about available languages for the content of a post or a page may also appear if a single post display with an untranslated content if viewed directly.', 'qtranslate' ) ?>
-                        <?php printf( __( 'This function will not work correctly if you installed %s on a blog with existing entries. In this case you will need to take a look at option "%s" under "%s" section.', 'qtranslate' ), 'qTranslate', __( 'Convert Database', 'qtranslate' ), __( 'Import', 'qtranslate' ) . '/' . __( 'Export', 'qtranslate' ) ) ?></p>
+                        <?php printf( /* translators: %1$s: plugin name, %2$s: option name, %3$s: section name. */ __( 'This function will not work correctly if you installed %s on a blog with existing entries. In this case you will need to take a look at option "%s" under "%s" section.', 'qtranslate' ), 'qTranslate', __( 'Convert Database', 'qtranslate' ), __( 'Import', 'qtranslate' ) . '/' . __( 'Export', 'qtranslate' ) ) ?></p>
                     <br/>
                     <label for="show_menu_alternative_language">
                         <input type="checkbox" name="show_menu_alternative_language" id="show_menu_alternative_language"
                                value="1"<?php checked( $q_config['show_menu_alternative_language'] ) ?>/> <?php _e( 'Show menu items in an alternative language when translation is not available for the selected language.', 'qtranslate' ) ?>
                     </label>
                     <br/>
-                    <p class="qtranxs-notes"><?php printf( __( 'When checked, menus are shown in the first available language ordered as defined by option "%s". If unchecked, menus are displayed only if translated in the current language.', 'qtranslate' ), __( 'Default Language / Order', 'qtranslate' ) ) ?></p>
+                    <p class="qtranxs-notes"><?php printf( /* translators: %s: option name. */ __( 'When checked, menus are shown in the first available language ordered as defined by option "%s". If unchecked, menus are displayed only if translated in the current language.', 'qtranslate' ), __( 'Default Language / Order', 'qtranslate' ) ) ?></p>
                     <br/>
                     <label for="show_alternative_content">
                         <input type="checkbox"
@@ -441,7 +445,7 @@ class QTX_Admin_Settings {
                                id="show_alternative_content"
                                value="1"<?php checked( $q_config['show_alternative_content'] ) ?>/> <?php _e( 'Show post content in an alternative language when translation is not available for the selected language.', 'qtranslate' ) ?>
                     </label>
-                    <p class="qtranxs-notes"><?php printf( __( 'When a page or a post with an untranslated content is viewed, a message with a list of other available languages is displayed, in which languages are ordered as defined by option "%s". If this option is on, then the content of the first available language will also be shown, instead of the expected language, for the sake of user convenience.', 'qtranslate' ), __( 'Default Language / Order', 'qtranslate' ) ) ?></p>
+                    <p class="qtranxs-notes"><?php printf( /* translators: %s: option name. */ __( 'When a page or a post with an untranslated content is viewed, a message with a list of other available languages is displayed, in which languages are ordered as defined by option "%s". If this option is on, then the content of the first available language will also be shown, instead of the expected language, for the sake of user convenience.', 'qtranslate' ), __( 'Default Language / Order', 'qtranslate' ) ) ?></p>
                     <br/>
                     <label for="show_displayed_language_prefix">
                         <input type="checkbox"
@@ -460,7 +464,7 @@ class QTX_Admin_Settings {
                         <input type="checkbox" name="camel_case" id="camel_case"
                                value="1"<?php checked( ! isset( $q_config['language_name_case'] ) || ! $q_config['language_name_case'] ) ?>/> <?php _e( 'Show language names in "Camel Case".', 'qtranslate' ) ?>
                     </label>
-                    <p class="qtranxs-notes"><?php printf( __( 'Define how to display translated language names, whenever languages need to be listed, for example, in "%s" statement.', 'qtranslate' ), __( 'Not Available Message', 'qtranslate' ) ) ?></p>
+                    <p class="qtranxs-notes"><?php printf( /* translators: %s: option name. */ __( 'Define how to display translated language names, whenever languages need to be listed, for example, in "%s" statement.', 'qtranslate' ), __( 'Not Available Message', 'qtranslate' ) ) ?></p>
                 </td>
             </tr>
             <tr>
@@ -519,7 +523,7 @@ class QTX_Admin_Settings {
                            id="flag_location"
                            value="<?php echo $q_config['flag_location']; ?>"
                            style="width:100%"/>
-                    <p class="qtranxs-notes"><?php printf( __( 'Path to the flag images under wp-content, with trailing slash. (Default: %s, clear the value above to reset it to the default)', 'qtranslate' ), qtranxf_flag_location_default() ) ?></p>
+                    <p class="qtranxs-notes"><?php printf( /* translators: %s: default path of the flag images. */ __( 'Path to the flag images under wp-content, with trailing slash. (Default: %s, clear the value above to reset it to the default)', 'qtranslate' ), qtranxf_flag_location_default() ) ?></p>
                 </td>
             </tr>
             <tr>
@@ -528,7 +532,7 @@ class QTX_Admin_Settings {
                     <input type="text" name="ignore_file_types" id="ignore_file_types"
                            value="<?php echo implode( ',', array_diff( $q_config['ignore_file_types'], explode( ',', QTX_IGNORE_FILE_TYPES ) ) ) ?>"
                            style="width:100%"/>
-                    <p class="qtranxs-notes"><?php printf( __( 'Don\'t convert links to files of the given file types. (Always included: %s)', 'qtranslate' ), implode( ', ', explode( ',', QTX_IGNORE_FILE_TYPES ) ) ) ?></p>
+                    <p class="qtranxs-notes"><?php printf( /* translators: %s: list of file types. */ __( 'Don\'t convert links to files of the given file types. (Always included: %s)', 'qtranslate' ), implode( ', ', explode( ',', QTX_IGNORE_FILE_TYPES ) ) ) ?></p>
                 </td>
             </tr>
             <tr>
@@ -551,14 +555,14 @@ class QTX_Admin_Settings {
                     <label for="disable_client_cookies"><input type="checkbox" name="disable_client_cookies"
                                                                id="disable_client_cookies"
                                                                value="1"<?php checked( $q_config['disable_client_cookies'] );
-                        disabled( $url_mode == QTX_URL_DOMAIN || $url_mode == QTX_URL_DOMAINS ) ?> /> <?php printf( __( 'Disable language client cookie "%s" (not recommended).', 'qtranslate' ), QTX_COOKIE_NAME_FRONT ) ?>
+                        disabled( $url_mode == QTX_URL_DOMAIN || $url_mode == QTX_URL_DOMAINS ) ?> /> <?php printf( /* translators: %s: name of the cookie. */ __( 'Disable language client cookie "%s" (not recommended).', 'qtranslate' ), QTX_COOKIE_NAME_FRONT ) ?>
                     </label>
-                    <p class="qtranxs-notes"><?php echo sprintf( __( 'Language cookie is auto-disabled for "%s" "Pre-Domain" and "Per-Domain", as language is always unambiguously defined by a url in those modes.', 'qtranslate' ), __( 'URL Modification Mode', 'qtranslate' ) ) . ' ' . sprintf( __( 'Otherwise, use this option with a caution, for simple enough sites only. If checked, the user choice of browsing language will not be saved between sessions and some AJAX calls may deliver unexpected language, as well as some undesired language switching during browsing may occur under certain themes (%sRead More%s).', 'qtranslate' ), '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/Browser-redirection" target="_blank">', '</a>' ) ?></p>
+                    <p class="qtranxs-notes"><?php echo sprintf( /* translators: %s: option name. */ __( 'Language cookie is auto-disabled for "%s" "Pre-Domain" and "Per-Domain", as language is always unambiguously defined by a url in those modes.', 'qtranslate' ), __( 'URL Modification Mode', 'qtranslate' ) ) . ' ' . sprintf( __( 'Otherwise, use this option with a caution, for simple enough sites only. If checked, the user choice of browsing language will not be saved between sessions and some AJAX calls may deliver unexpected language, as well as some undesired language switching during browsing may occur under certain themes (%sRead More%s).', 'qtranslate' ), '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/Browser-redirection" target="_blank">', '</a>' ) ?></p>
                     <br/>
                     <label for="use_secure_cookie">
                         <input type="checkbox" name="use_secure_cookie"
                                id="use_secure_cookie"
-                               value="1"<?php checked( $q_config['use_secure_cookie'] ) ?> /><?php printf( __( 'Make %s cookies available only through HTTPS connections.', 'qtranslate' ), 'qTranslate&#8209;XT' ) ?>
+                               value="1"<?php checked( $q_config['use_secure_cookie'] ) ?> /><?php printf( /* translators: %s: plugin name. */ __( 'Make %s cookies available only through HTTPS connections.', 'qtranslate' ), 'qTranslate&#8209;XT' ) ?>
                     </label>
                     <p class="qtranxs-notes"><?php _e( "Don't check this if you don't know what you're doing!", 'qtranslate' ) ?></p>
                 </td>
@@ -630,7 +634,7 @@ class QTX_Admin_Settings {
                     <input type="text" name="filter_options" id="qtranxs_filter_options"
                            value="<?php echo isset( $q_config['filter_options'] ) ? implode( ' ', $q_config['filter_options'] ) : QTX_FILTER_OPTIONS_DEFAULT; ?>"
                            style="width:100%">
-                    <p class="qtranxs-notes"><?php printf( __( 'By default, all options are filtered to be translated at front-end for the sake of simplicity of configuration. However, for a developed site, this may cause a considerable performance degradation. Normally, there are very few options, which actually need a translation. You may simply list them above to minimize the performance impact, while still getting translations needed. Options names must match the field "%s" of table "%s" of WordPress database. A minimum common set of option, normally needed a translation, is already entered in the list above as a default example. Option names in the list may contain wildcard with symbol "%s".', 'qtranslate' ), 'option_name', 'options', '%' ) ?></p>
+                    <p class="qtranxs-notes"><?php printf( /* translators: %1$s: database field name, %2$s: database table name, %3$s: wildcard symbol. */ __( 'By default, all options are filtered to be translated at front-end for the sake of simplicity of configuration. However, for a developed site, this may cause a considerable performance degradation. Normally, there are very few options, which actually need a translation. You may simply list them above to minimize the performance impact, while still getting translations needed. Options names must match the field "%s" of table "%s" of WordPress database. A minimum common set of option, normally needed a translation, is already entered in the list above as a default example. Option names in the list may contain wildcard with symbol "%s".', 'qtranslate' ), 'option_name', 'options', '%' ) ?></p>
                 </td>
             </tr>
             <tr id="option_editor_mode">
@@ -677,7 +681,7 @@ class QTX_Admin_Settings {
                                 echo '<option value="' . $lsb_file . '"' . selected( $lsb_file, $q_config['lsb_style'], false ) . '>' . $label . '</option>';
                             }
                             ?></select>
-                        <p class="qtranxs-notes"><?php printf( __( 'Choice "%s" disables this option and allows one to use its own custom CSS provided by other means.', 'qtranslate' ), __( 'Use custom CSS', 'qtranslate' ) ) ?></p>
+                        <p class="qtranxs-notes"><?php printf( /* translators: %s: name of a choice. */ __( 'Choice "%s" disables this option and allows one to use its own custom CSS provided by other means.', 'qtranslate' ), __( 'Use custom CSS', 'qtranslate' ) ) ?></p>
                         <br/><input type="checkbox" name="hide_lsb_copy_content"
                                     id="hide_lsb_copy_content"
                                     value="1"<?php checked( ! empty( $q_config['hide_lsb_copy_content'] ) ) ?> ><label
@@ -736,6 +740,7 @@ class QTX_Admin_Settings {
                     <textarea id="highlight_mode_custom_css" name="highlight_mode_custom_css"
                               style="width:100%"><?php echo esc_textarea( $highlight_mode_custom_css ) ?></textarea>
                     <p class="qtranxs-notes"><?php echo __( 'To reset to default, clear the text.', 'qtranslate' ) . ' ';
+                        // translators: %s: link to the profile option.
                         printf( __( 'The color in use is taken from your profile option %s, the third color.', 'qtranslate' ), '"<a href="' . admin_url( '/profile.php' ) . '">' . qtranxf_translate_wp( 'Admin Color Scheme' ) . '</a>"' ) ?></p>
                 </td>
             </tr>
@@ -756,8 +761,9 @@ class QTX_Admin_Settings {
         <table class="form-table qtranxs-form-table" id="qtranxs_integration_config">
             <tr>
                 <td colspan="2"><p class="heading">
-                        <?php printf( __( 'If your theme or some plugins are not fully integrated with %s, suggest their authors to review the %sIntegration Guide%s. In many cases they would only need to create a simple text file in order to be fully compatible with %s. Alternatively, you may create such a file for them and for yourselves.', 'qtranslate' ), 'qTranslate&#8209;XT', '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/Integration-Guide" target="_blank">', '</a>', 'qTranslate&#8209;XT' );
+                        <?php printf( /* translators: %1$s: plugin name, %2$s: opening link tag, %3$s: closing link tag, %4$s: plugin name. */ __( 'If your theme or some plugins are not fully integrated with %s, suggest their authors to review the %sIntegration Guide%s. In many cases they would only need to create a simple text file in order to be fully compatible with %s. Alternatively, you may create such a file for them and for yourselves.', 'qtranslate' ), 'qTranslate&#8209;XT', '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/Integration-Guide" target="_blank">', '</a>', 'qTranslate&#8209;XT' );
                         echo ' ';
+                        // translators: %1$s: opening link tag, %2$s: closing link tag, %3$s: plugin name.
                         printf( __( 'Read %sIntegration Guide%s for more information on how to customize the configuration of %s.', 'qtranslate' ), '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/Integration-Guide" target="_blank">', '</a>', 'qTranslate&#8209;XT' ); ?>
                     </p></td>
             </tr>
@@ -805,13 +811,15 @@ class QTX_Admin_Settings {
             <tr>
                 <th scope="row"><?php _e( 'Configuration Files', 'qtranslate' ) ?></th>
                 <td><label for="qtranxs_config_files"
-                           class="qtranxs_explanation"><?php printf( __( 'List of configuration files. Unless prefixed with "%s", paths are relative to %s variable: %s. Absolute paths are also acceptable.', 'qtranslate' ), './', 'WP_CONTENT_DIR', trailingslashit( WP_CONTENT_DIR ) ) ?></label>
+                           class="qtranxs_explanation"><?php printf( /* translators: %1$s: path prefix, %2$s: PHP constant name, %3$s: value of the PHP constant. */ __( 'List of configuration files. Unless prefixed with "%s", paths are relative to %s variable: %s. Absolute paths are also acceptable.', 'qtranslate' ), './', 'WP_CONTENT_DIR', trailingslashit( WP_CONTENT_DIR ) ) ?></label>
                     <br/><textarea name="json_config_files" id="qtranxs_config_files" rows="4"
                                    style="width:100%"><?php echo $_POST['json_config_files'] ?? implode( PHP_EOL, $q_config['config_files'] ) ?></textarea>
-                    <p class="qtranxs-notes"><?php printf( __( 'The list gets auto-updated on a 3rd-party integrated plugin activation/deactivation. You may also add your own custom files for your theme or plugins. File "%s" is the default configuration loaded from this plugin folder. It is not recommended to modify any configuration file from other authors, but you may alter any configuration item through your own custom file appended to the end of this list.', 'qtranslate' ), './i18n-config.json' );
+                    <p class="qtranxs-notes"><?php printf( /* translators: %s: path of the default configuration file. */ __( 'The list gets auto-updated on a 3rd-party integrated plugin activation/deactivation. You may also add your own custom files for your theme or plugins. File "%s" is the default configuration loaded from this plugin folder. It is not recommended to modify any configuration file from other authors, but you may alter any configuration item through your own custom file appended to the end of this list.', 'qtranslate' ), './i18n-config.json' );
                         echo ' ';
+                        // translators: %1$s: link to the configuration inspector, %2$s: option name.
                         printf( __( 'Use "%s" to review the resulting combined configuration from all "%s" and this option.', 'qtranslate' ), '<a href="' . $this->options_uri . '&config_inspector=show' . '">' . __( 'Configuration Inspector', 'qtranslate' ) . '</a>', __( 'Custom Configuration', 'qtranslate' ) );
                         echo ' ';
+                        // translators: %1$s: opening link tag, %2$s: closing link tag.
                         printf( __( 'Please, read %sIntegration Guide%s for more information.', 'qtranslate' ), '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/Integration-Guide" target="_blank">', '</a>' );
                         echo ' ' . __( 'To reset to default, clear the text.', 'qtranslate' ) ?></p>
                 </td>
@@ -822,6 +830,7 @@ class QTX_Admin_Settings {
                            class="qtranxs_explanation <?php echo( $this->deprecated_class( 'custom_i18n_config' ) ) ?>"><?php
                         _e( 'Deprecated.', 'qtranslate' );
                         echo( '<br/>' );
+                        // translators: %1$s: plugin name, %2$s: option name.
                         printf( __( 'Additional custom JSON-encoded configuration of %s for all admin pages. It is processed after all files from option "%s" are loaded, providing opportunity to add or to override configuration tokens as necessary.', 'qtranslate' ), 'qTranslate&#8209;XT', __( 'Configuration Files', 'qtranslate' ) ); ?></label>
                     <br/><textarea name="json_custom_i18n_config" id="qtranxs_json_custom_i18n_config"
                                    rows="4"
@@ -829,10 +838,12 @@ class QTX_Admin_Settings {
                             echo sanitize_text_field( stripslashes( $_POST['json_custom_i18n_config'] ) );
                         } else if ( ! empty( $q_config['custom_i18n_config'] ) )
                             echo json_encode( $q_config['custom_i18n_config'], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) ?></textarea>
-                    <p class="qtranxs-notes <?php echo( $this->deprecated_class( 'custom_i18n_config' ) ) ?>"><?php printf( __( 'It would make no difference, if the content of this field is stored in a file, which name is listed last in option "%s". Therefore, this field only provides flexibility for the sake of convenience.', 'qtranslate' ), __( 'Configuration Files', 'qtranslate' ) );
+                    <p class="qtranxs-notes <?php echo( $this->deprecated_class( 'custom_i18n_config' ) ) ?>"><?php printf( /* translators: %s: option name. */ __( 'It would make no difference, if the content of this field is stored in a file, which name is listed last in option "%s". Therefore, this field only provides flexibility for the sake of convenience.', 'qtranslate' ), __( 'Configuration Files', 'qtranslate' ) );
                         echo ' ';
+                        // translators: %1$s: opening link tag, %2$s: closing link tag.
                         printf( __( 'Please, read %sIntegration Guide%s for more information.', 'qtranslate' ), '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/Integration-Guide" target="_blank">', '</a>' );
                         echo ' ';
+                        // translators: %1$s: link to the configuration inspector, %2$s: option name.
                         printf( __( 'Use "%s" to review the resulting combined configuration from all "%s" and this option.', 'qtranslate' ), '<a href="' . $this->options_uri . '&config_inspector=show">' . __( 'Configuration Inspector', 'qtranslate' ) . '</a>', __( 'Configuration Files', 'qtranslate' ) );
                         ?></p>
                 </td>
@@ -840,7 +851,7 @@ class QTX_Admin_Settings {
             <tr>
                 <th scope="row"><?php _e( 'Custom Fields', 'qtranslate' ) ?></th>
                 <td><p class="qtranxs_explanation">
-                        <?php printf( __( 'Enter "%s" or "%s" attribute of text fields from your theme, which you wish to translate. This applies to post, page and media editors (%s). To lookup "%s" or "%s", right-click on the field in the post or the page editor and choose "%s". Look for an attribute of the field named "%s" or "%s". Enter it below, as many as you need, space- or comma-separated. After saving configuration, these fields will start responding to the language switching buttons, and you can enter different text for each language. The input fields of type %s will be parsed using %s syntax, while single line text fields will use %s syntax. For more information, read %sFAQ%s.', 'qtranslate' ), 'id', 'class', '/wp-admin/post*', 'id', 'class', _x( 'Inspect Element', 'browser option', 'qtranslate' ), 'id', 'class', '\'textarea\'', esc_html( '<!--:-->' ), '[:]', '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/FAQ#custom-fields">', '</a>' ) ?></p>
+                        <?php printf( /* translators: %1$s, %2$s, %4$s, %5$s, %7$s, %8$s: HTML attribute names, %3$s: path pattern, %6$s: browser menu option, %9$s: field type, %10$s: legacy tag syntax, %11$s: new tag syntax, %12$s: opening link tag, %13$s: closing link tag. */ __( 'Enter "%s" or "%s" attribute of text fields from your theme, which you wish to translate. This applies to post, page and media editors (%s). To lookup "%s" or "%s", right-click on the field in the post or the page editor and choose "%s". Look for an attribute of the field named "%s" or "%s". Enter it below, as many as you need, space- or comma-separated. After saving configuration, these fields will start responding to the language switching buttons, and you can enter different text for each language. The input fields of type %s will be parsed using %s syntax, while single line text fields will use %s syntax. For more information, read %sFAQ%s.', 'qtranslate' ), 'id', 'class', '/wp-admin/post*', 'id', 'class', _x( 'Inspect Element', 'browser option', 'qtranslate' ), 'id', 'class', '\'textarea\'', esc_html( '<!--:-->' ), '[:]', '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/FAQ#custom-fields">', '</a>' ) ?></p>
                 </td>
             </tr>
             <tr>
@@ -862,7 +873,7 @@ class QTX_Admin_Settings {
                                value="<?php echo implode( ' ', $q_config['custom_field_classes'] ) ?>"
                                style="width:100%"></label>
                     <p class="qtranxs-notes <?php echo( $this->deprecated_class( 'custom_field_classes_format' ) ) ?>">
-                        <?php printf( __( 'All the fields of specified classes will respond to Language Switching Buttons. Be careful not to include a class, which would affect language-neutral fields. If you cannot uniquely identify a field needed neither by %s, nor by %s attribute, report the issue on %sSupport Forum%s', 'qtranslate' ), '"id"', '"class"', '<a href="https://github.com/qTranslate/qtranslate-xt/issues">', '</a>' ) ?></p>
+                        <?php printf( /* translators: %1$s: HTML attribute name, %2$s: HTML attribute name, %3$s: opening link tag, %4$s: closing link tag. */ __( 'All the fields of specified classes will respond to Language Switching Buttons. Be careful not to include a class, which would affect language-neutral fields. If you cannot uniquely identify a field needed neither by %s, nor by %s attribute, report the issue on %sSupport Forum%s', 'qtranslate' ), '"id"', '"class"', '<a href="https://github.com/qTranslate/qtranslate-xt/issues">', '</a>' ) ?></p>
                 </td>
             </tr>
             <tr>
@@ -871,7 +882,7 @@ class QTX_Admin_Settings {
                         <input type="text" name="text_field_filters" id="qtranxs_text_field_filters"
                                value="<?php echo implode( ' ', $q_config['text_field_filters'] ) ?>"
                                style="width:100%"></label>
-                    <p class="qtranxs-notes"><?php printf( __( 'Names of filters (which are enabled on theme or other plugins via %s function) to add translation to. For more information, read %sFAQ%s.', 'qtranslate' ), 'apply_filters()', '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/FAQ#custom-fields">', '</a>' ) ?></p>
+                    <p class="qtranxs-notes"><?php printf( /* translators: %1$s: function name, %2$s: opening link tag, %3$s: closing link tag. */ __( 'Names of filters (which are enabled on theme or other plugins via %s function) to add translation to. For more information, read %sFAQ%s.', 'qtranslate' ), 'apply_filters()', '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/FAQ#custom-fields">', '</a>' ) ?></p>
                 </td>
             </tr>
             <tr>
@@ -883,9 +894,9 @@ class QTX_Admin_Settings {
                         <input type="checkbox"
                                name="qtrans_compatibility"
                                id="qtranxs_qtrans_compatibility"
-                               value="1"<?php checked( $q_config['qtrans_compatibility'] ) ?>/>&nbsp;<?php printf( __( 'Enable function name compatibility (%s).', 'qtranslate' ), 'qtrans_convertURL, qtrans_getAvailableLanguages, qtrans_generateLanguageSelectCode, qtrans_getLanguage, qtrans_getLanguageName, qtrans_getSortedLanguages, qtrans_join, qtrans_split, qtrans_use, qtrans_useCurrentLanguageIfNotFoundShowAvailable, qtrans_useCurrentLanguageIfNotFoundUseDefaultLanguage, qtrans_useDefaultLanguage, qtrans_useTermLib' ) ?>
+                               value="1"<?php checked( $q_config['qtrans_compatibility'] ) ?>/>&nbsp;<?php printf( /* translators: %s: list of function names. */ __( 'Enable function name compatibility (%s).', 'qtranslate' ), 'qtrans_convertURL, qtrans_getAvailableLanguages, qtrans_generateLanguageSelectCode, qtrans_getLanguage, qtrans_getLanguageName, qtrans_getSortedLanguages, qtrans_join, qtrans_split, qtrans_use, qtrans_useCurrentLanguageIfNotFoundShowAvailable, qtrans_useCurrentLanguageIfNotFoundUseDefaultLanguage, qtrans_useDefaultLanguage, qtrans_useTermLib' ) ?>
                     </label><br/>
-                    <p class="qtranxs-notes <?php echo( $this->deprecated_class( 'qtrans_compatibility' ) ) ?>"><?php printf( __( 'Some plugins and themes use direct calls to the functions listed, which are defined in former %s plugin and some of its forks. Turning this flag on will enable those function to exists, which will make the dependent plugins and themes to work. WordPress policy prohibits to define functions with the same names as in other plugins, since it generates user-unfriendly fatal errors, when two conflicting plugins are activated simultaneously. Before turning this option on, you have to make sure that there are no other plugins active, which define those functions.', 'qtranslate' ), '<a href="https://wordpress.org/plugins/qtranslate/" target="_blank">qTranslate</a>' ) ?></p>
+                    <p class="qtranxs-notes <?php echo( $this->deprecated_class( 'qtrans_compatibility' ) ) ?>"><?php printf( /* translators: %s: link to the legacy plugin. */ __( 'Some plugins and themes use direct calls to the functions listed, which are defined in former %s plugin and some of its forks. Turning this flag on will enable those function to exists, which will make the dependent plugins and themes to work. WordPress policy prohibits to define functions with the same names as in other plugins, since it generates user-unfriendly fatal errors, when two conflicting plugins are activated simultaneously. Before turning this option on, you have to make sure that there are no other plugins active, which define those functions.', 'qtranslate' ), '<a href="https://wordpress.org/plugins/qtranslate/" target="_blank">qTranslate</a>' ) ?></p>
                 </td>
             </tr>
         </table>
@@ -898,7 +909,7 @@ class QTX_Admin_Settings {
             <tr>
                 <th scope="row"><?php _e( 'Debugging Information', 'qtranslate' ) ?></th>
                 <td>
-                    <p class="qtranxs_explanation"><?php printf( __( 'If you encounter any problems and you are unable to solve them yourself, you can visit the <a href="%s">Support Forum</a>. Posting the following Content will help other detect any misconfigurations.', 'qtranslate' ), 'https://github.com/qTranslate/qtranslate-xt/issues' ) ?></p>
+                    <p class="qtranxs_explanation"><?php printf( /* translators: %s: URL of the support forum. */ __( 'If you encounter any problems and you are unable to solve them yourself, you can visit the <a href="%s">Support Forum</a>. Posting the following Content will help other detect any misconfigurations.', 'qtranslate' ), 'https://github.com/qTranslate/qtranslate-xt/issues' ) ?></p>
                     <br>
                     <input type="button" id="qtranxs_debug_query" class="button"
                            value="<?php _e( 'Collect information', 'qtranslate' ); ?>" style="margin: 10px 20px;">
@@ -946,12 +957,15 @@ class QTX_Admin_Settings {
                     <h3><?php _e( 'List of Configured Languages', 'qtranslate' ) ?></h3>
                     <p class="qtranxs-notes"><?php
                         $language_names = qtranxf_language_configured( 'language_name' );
+                        // translators: %d: number of languages.
                         printf( __( 'Only enabled languages are loaded at front-end, while all %d configured languages are listed here.', 'qtranslate' ), count( $language_names ) );
                         echo ' ';
                         _e( 'The table below contains both pre-defined and manually added or modified languages.', 'qtranslate' );
                         echo ' ';
+                        // translators: %1$s: "Enable" action, %2$s: "Disable" action, %3$s: "Delete" action, %4$s: "Reset" action.
                         printf( __( 'You may %s or %s a language, or %s manually added language, or %s previous modifications of a pre-defined language.', 'qtranslate' ), '"' . __( 'Enable', 'qtranslate' ) . '"', '"' . __( 'Disable', 'qtranslate' ) . '"', '"' . __( 'Delete', 'qtranslate' ) . '"', '"' . __( 'Reset', 'qtranslate' ) . '"' );
                         echo ' ';
+                        // translators: %s: "Edit" action.
                         printf( __( 'Click %s to modify language properties.', 'qtranslate' ), '"' . __( 'Edit', 'qtranslate' ) . '"' );
                         ?></p>
                     <?php
