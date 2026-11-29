@@ -1,4 +1,8 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
 const QTX_SLUGS_META_PREFIX = 'qtranslate_slug_';   // The language code is appended.
 
 require_once __DIR__ . '/slugs.php';

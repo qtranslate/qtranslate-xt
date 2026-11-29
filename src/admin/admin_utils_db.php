@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
 function qtranxf_convert_database( string $action ): string {
     switch ( $action ) {
