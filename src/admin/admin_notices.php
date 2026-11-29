@@ -71,9 +71,11 @@ function qtranxf_admin_notice_config_files_changed(): void {
     qtranxf_admin_notice_dismiss_script();
     $url = admin_url( 'options-general.php?page=qtranslate-xt#integration' );
     echo '<div class="notice notice-success qtranxs-notice-ajax is-dismissible" id="qtranxs-config-files-changed" action="unset"><p>';
+    // translators: %1$s: option name (link), %2$s: plugin link, %3$s: opening link tag, %4$s: closing link tag.
     printf( __( 'Option "%s" for plugin %s has been auto-adjusted after recent changes in the site configuration. It might be a good idea to %sreview the changes%s in the list of configuration files.', 'qtranslate' ), '<a href="' . $url . '">' . __( 'Configuration Files', 'qtranslate' ) . '</a>', qtranxf_get_plugin_link(), '<a href="' . $url . '">', '</a>' );
     echo '<br/></p><p>';
     echo '<a class="button" href="' . $url . '">';
+    // translators: %s: option name.
     printf( __( 'Review Option "%s"', 'qtranslate' ), __( 'Configuration Files', 'qtranslate' ) );
     echo '</a>&nbsp;&nbsp;&nbsp;<a class="button" href="https://github.com/qtranslate/qtranslate-xt/wiki/Integration-Guide/" target="_blank">';
     echo __( 'Read Integration Guide', 'qtranslate' );
@@ -89,6 +91,7 @@ function qtranxf_admin_notice_first_install(): void {
     }
     qtranxf_admin_notice_dismiss_script();
     echo '<div class="notice notice-info qtranxs-notice-ajax notice is-dismissible" id="qtranxs-initial-install"><p>';
+    // translators: %s: plugin link.
     printf( __( 'Are you new to plugin %s?', 'qtranslate' ), qtranxf_get_plugin_link() );
     echo '<br/>';
     echo '</p><p><a class="button" href="https://github.com/qtranslate/qtranslate-xt/wiki/Startup-Guide/" target="_blank">';
@@ -109,12 +112,12 @@ function qtranxf_admin_notices_block_editor(): void {
     qtranxf_admin_notice_dismiss_script();
     ?>
     <div class="notice notice-warning qtranxs-notice-ajax is-dismissible" id="qtranxs-gutenberg-support">
-        <p><?php printf( __( '<b>Caution!</b> The block editor (Gutenberg) is supported only recently in %s with some limitations. Use at your own discretion!', 'qtranslate' ), 'qTranslate&#8209;XT' ); ?></p>
-        <p><?php printf( __( 'Currently only the single language edit mode is supported. For more details, please read carefully our <a href="%s">Gutenberg FAQ</a>.', 'qtranslate' ), 'https://github.com/qtranslate/qtranslate-xt/wiki/FAQ#gutenberg' ); ?></p>
+        <p><?php printf( /* translators: %s: plugin name. */ __( '<b>Caution!</b> The block editor (Gutenberg) is supported only recently in %s with some limitations. Use at your own discretion!', 'qtranslate' ), 'qTranslate&#8209;XT' ); ?></p>
+        <p><?php printf( /* translators: %s: URL of the Gutenberg FAQ. */ __( 'Currently only the single language edit mode is supported. For more details, please read carefully our <a href="%s">Gutenberg FAQ</a>.', 'qtranslate' ), 'https://github.com/qtranslate/qtranslate-xt/wiki/FAQ#gutenberg' ); ?></p>
         <?php if ( ! qtranxf_is_classic_editor_supported() ):
             $link_classic = admin_url( 'plugin-install.php?tab=plugin-information&plugin=classic-editor' );
             $link_plugins = admin_url( 'plugins.php' ); ?>
-            <p><?php printf( __( 'It is recommended to install the <a href="%s">%s</a> in your <a href="%s">plugins</a>.', 'qtranslate' ), $link_classic, 'Classic Editor', $link_plugins ); ?></p>
+            <p><?php printf( /* translators: %1$s: URL of the Classic Editor plugin, %2$s: plugin name, %3$s: URL of the plugins page. */ __( 'It is recommended to install the <a href="%s">%s</a> in your <a href="%s">plugins</a>.', 'qtranslate' ), $link_classic, 'Classic Editor', $link_plugins ); ?></p>
         <?php endif; ?>
         <p>
             <a class="button qtranxs-notice-dismiss"
@@ -142,6 +145,7 @@ function qtranxf_admin_notices_slugs_migrate(): void {
     qtranxf_admin_notice_dismiss_script();
     echo '<div class="notice notice-warning qtranxs-notice-ajax is-dismissible" id="qtranxs-slugs-migrate"><p>';
     $options_link = admin_url( 'options-general.php?page=qtranslate-xt#import' );
+    // translators: %1$s: plugin link, %2$s: URL of the import settings.
     echo '<p>' . sprintf( __( '%s : found slugs meta that can be migrated. Go to the <a href="%s">import settings</a> to migrate.', 'qtranslate' ), qtranxf_get_plugin_link(), $options_link ) . '</p>';
     echo '<p>' . $msg . '</p>';
     echo '</p><p><a class="button qtranxs-notice-dismiss" href="javascript:void(0);">' . __( 'I have already done it, dismiss this message.', 'qtranslate' );
@@ -166,11 +170,15 @@ function qtranxf_admin_notice_deactivate_plugin( $name, $plugin ): void {
             $imported = true;
         }
     }
+    // translators: %1$s: opening link tag, %2$s: closing link tag.
     $s   = '</p><p>' . sprintf( __( 'It might be a good idea to review %smigration instructions%s, if you have not yet done so.', 'qtranslate' ), '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/Migration-Guide/" target="_blank">', '</a>' ) . '</p><p><a class="button" href="">';
+    // translators: %1$s: link to this plugin, %2$s: link to the deactivated plugin.
     $msg = sprintf( __( 'Activation of plugin %s deactivated plugin %s since they cannot run simultaneously.', 'qtranslate' ), $qtxlink, $link ) . ' ';
     if ( $imported ) {
+        // translators: %1$s: name of the deactivated plugin, %2$s: name of this plugin, %3$s: name of this plugin.
         $msg .= sprintf( __( 'The compatible settings from %s have been imported to %s. Further tuning, import, export and reset of options can be done at Settings/Languages configuration page, once %s is running.%sContinue%s', 'qtranslate' ), $name, $qtxnm, $qtxnm, $s, '</a>' );
     } else {
+        // translators: %1$s: name of the deactivated plugin, %2$s: name of this plugin, %3$s: name of this plugin, %4$s: HTML separator, %5$s: closing link tag.
         $msg .= sprintf( __( 'You may import/export compatible settings from %s to %s on Settings/Languages configuration page, once %s is running.%sContinue%s', 'qtranslate' ), $name, $qtxnm, $qtxnm, $s, '</a>' );
     }
     wp_die( '<p>' . $msg . '</p>' );
@@ -183,13 +191,17 @@ function qtranxf_admin_notice_plugin_conflict( $title, $plugin ): void {
     $me   = qtranxf_get_plugin_link();
     $link = '<a href="https://wordpress.org/plugins/' . dirname( $plugin ) . '/" target="_blank">' . $title . '</a>';
     echo '<div class="notice notice-error is-dismissible"><p>';
+    // translators: %1$s: opening bold tag, %2$s: closing bold tag, %3$s: this plugin, %4$s: the conflicting plugin, %5$s and %6$s: plugin names, %7$s: URL of the languages settings.
     printf( __( '%sError:%s plugin %s cannot run concurrently with plugin %s. You may import and export compatible settings between %s and %s on Settings/<a href="%s">Languages</a> configuration page. Then you have to deactivate one of the plugins to continue.', 'qtranslate' ), '<strong>', '</strong>', $me, $link, 'qTranslate&#8209;XT', $title, admin_url( 'options-general.php?page=qtranslate-xt' ), 'qtranslate' );
     echo ' ';
+    // translators: %1$s: opening link tag, %2$s: closing link tag.
     printf( __( 'It might be a good idea to review %smigration instructions%s, if you have not yet done so.', 'qtranslate' ), '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/Migration-Guide/" target="_blank">', '</a>' );
 
     $nonce = wp_create_nonce( 'deactivate-plugin_' . $plugin );
+    // translators: %s: plugin name.
     echo '</p><p> &nbsp; &nbsp; &nbsp; &nbsp;<a class="button" href="' . admin_url( 'plugins.php?action=deactivate&plugin=' . urlencode( $plugin ) . '&plugin_status=all&paged=1&s&_wpnonce=' . $nonce ) . '"><strong>' . sprintf( __( 'Deactivate %s', 'qtranslate' ), $title ) . '</strong></a>';
     $nonce = wp_create_nonce( 'deactivate-plugin_qtranslate-xt/qtranslate.php' );
+    // translators: %s: plugin name.
     echo ' &nbsp; &nbsp; &nbsp; &nbsp;<a class="button" href="' . admin_url( 'plugins.php?action=deactivate&plugin=' . urlencode( 'qtranslate-xt/qtranslate.php' ) . '&plugin_status=all&paged=1&s&_wpnonce=' . $nonce ) . '"><strong>' . sprintf( __( 'Deactivate %s', 'qtranslate' ), 'qTranslate&#8209;XT' ) . '</strong></a>';
     echo '</p></div>';
 }
@@ -294,6 +306,7 @@ function qtranxf_admin_notices_deprecated_settings(): void {
         if ( $setting_data['check'] ) {
             qtranxf_admin_notice_dismiss_script();
             $message     = $title . '&nbsp;';
+            // translators: %s: label of the notice, e.g. "Warning".
             $message     .= sprintf( __( '%s:', 'qtranslate' ), '<strong>' . __( 'Warning', 'qtranslate' ) . '</strong>' ) . '&nbsp;';
             $section_url = $options_url . '#' . $setting_data['section'];
             switch ( $setting_data['section'] ) {
@@ -307,8 +320,10 @@ function qtranxf_admin_notices_deprecated_settings(): void {
                     $section_name = '?';
                     break;
             }
+            // translators: %1$s: option name, %2$s: settings section name.
             $message .= sprintf( __( 'The value set for option "%s" is deprecated, it will not be supported in the future. Go to "%s" settings to change it.', 'qtranslate' ),
                 '<strong>' . $setting_data['name'] . '</strong>', sprintf( '<a href="%s">%s</a>', $section_url, $section_name ) );
+            // translators: %s: link to the related information.
             $message .= '&nbsp;' . sprintf( __( 'For more information, see %s.', 'qtranslate' ), $setting_data['hint'] );
 
             echo '<div class="notice notice-warning qtranxs-notice-ajax is-dismissible" id="qtranxs-' . $setting_id . '"><p>' . $message . '</p></div>';

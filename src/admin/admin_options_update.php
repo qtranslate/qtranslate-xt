@@ -62,6 +62,7 @@ function qtranxf_edit_config(): void {
         if ( ! preg_match( '/^' . QTX_LANG_CODE_FORMAT . '$/', $lang ) ) {
             // TODO: still allow 2-letter upper case for existing values, keep only case-sensitive check once legacy fixed in DB
             if ( ! empty ( $original_lang ) && $lang === $original_lang && preg_match( '/^[a-z]{2}$/i', $lang ) ) {
+                // translators: %s: language code.
                 $warnings[] = sprintf( __( 'The 2-letter language code "%s" should be lower case (ISO 639-1). Upper case is still allowed for legacy codes but not for new entries.', 'qtranslate' ), $lang );
             } else {
                 $errors[] = __( 'Invalid language code!', 'qtranslate' );
@@ -131,6 +132,7 @@ function qtranxf_edit_config(): void {
             $b          .= PHP_EOL . 'which should probably be used as a default preset on the plugin.' . PHP_EOL;
             $b          .= PHP_EOL . 'Thank you very much!' . PHP_EOL;
             $u          = 'qtranslateteam@gmail.com?subject=' . rawurlencode( $s ) . '&body=' . rawurlencode( $b );
+            // translators: %1$s: opening link tag (email), %2$s: closing link tag.
             $messages[] = sprintf( __( 'The new language properties have been saved. If you think these properties should be the preset default, please %ssend email%s to the development team.', 'qtranslate' ), '<a href="mailto:' . $u . '"><strong>', '</strong></a>' );
         }
         if ( ! empty( $errors ) || isset( $_GET['edit'] ) ) {
@@ -154,6 +156,7 @@ function qtranxf_edit_config(): void {
             $wpdb->query( 'UPDATE ' . $wpdb->posts . ' set post_title = REPLACE(post_title, "[/lang_' . $lang . ']","[:]"),  post_content = REPLACE(post_content, "[/lang_' . $lang . ']","[:]")' );
         }
         if ( $cnt > 0 ) {
+            // translators: %d: number of database entries.
             $messages[] = sprintf( __( '%d database entries have been converted.', 'qtranslate' ), $cnt );
         } else {
             $messages[] = __( 'No database entry has been affected while processing the conversion request.', 'qtranslate' );
@@ -186,12 +189,14 @@ function qtranxf_edit_config(): void {
             }
 
             if ( $cnt_page > 0 ) {
+                // translators: %d: number of pages.
                 $messages[] = sprintf( __( '%d pages have been processed to set the default language.', 'qtranslate' ), $cnt_page );
             } else {
                 $messages[] = __( 'No initially untranslated pages found to set the default language', 'qtranslate' );
             }
 
             if ( $cnt_post > 0 ) {
+                // translators: %d: number of posts.
                 $messages[] = sprintf( __( '%d posts have been processed to set the default language.', 'qtranslate' ), $cnt_post );
             } else {
                 $messages[] = __( 'No initially untranslated posts found to set the default language.', 'qtranslate' );
@@ -204,6 +209,7 @@ function qtranxf_edit_config(): void {
         if ( ! preg_match( '/^' . QTX_LANG_CODE_FORMAT . '$/', $lang ) ) {
             // TODO: still allow 2-letter upper case for existing values, keep only case-sensitive check once legacy fixed in DB
             if ( preg_match( '/^[a-z]{2}$/i', $lang ) ) {
+                // translators: %s: language code.
                 $warnings[] = sprintf( __( 'The 2-letter language code "%s" should be lower case (ISO 639-1). Upper case is still allowed for legacy codes but not for new entries.', 'qtranslate' ), $lang );
             } else {
                 $errors[] = __( 'Invalid language code!', 'qtranslate' );
@@ -304,6 +310,7 @@ function qtranxf_edit_config(): void {
 
     if ( $q_config['auto_update_mo'] ) {
         if ( ! is_dir( WP_LANG_DIR ) || ! $ll = @fopen( trailingslashit( WP_LANG_DIR ) . 'qtranslate.test', 'a' ) ) {
+            // translators: %s: path of the languages folder.
             $errors[] = sprintf( __( 'Could not write to "%s", Gettext Databases could not be downloaded!', 'qtranslate' ), WP_LANG_DIR );
         } else {
             @fclose( $ll );
@@ -871,6 +878,7 @@ function qtranxf_update_settings(): void {
                 unset( $_POST['json_custom_i18n_config'] );
             } else {
                 $_POST['json_custom_i18n_config'] = stripslashes( $_POST['json_custom_i18n_config'] );
+                // translators: %s: name of the field.
                 $errors[]                         = sprintf( __( 'Cannot parse JSON code in the field "%s".', 'qtranslate' ), __( 'Custom Configuration', 'qtranslate' ) );
             }
         }

@@ -52,6 +52,7 @@ class qTranslateXWidget extends WP_Widget {
                 $title = qtranxf_translate_wp( 'Language' );
             }    //translators: expected in WordPress default textdomain
             if ( empty( $instance['hide-title-colon'] ) ) {
+                // translators: %s: title of the widget.
                 $title = sprintf( __( '%s:', 'qtranslate' ), $title );
             }    //translators: Colon after a title.
             $title = apply_filters( 'qtranslate_widget_title', $title, $this );
@@ -172,7 +173,7 @@ class qTranslateXWidget extends WP_Widget {
             echo '<li>%c - ' . __( 'Language 2-Letter Code', 'qtranslate' ) . '</li>' . PHP_EOL;
             echo '</ul>';
             ?>
-            <small><?php printf( __( 'For example, format "%s" would do the same as the choice "%s".', 'qtranslate' ), esc_html( '%f<span>%n</span>' ), __( 'Text and Image', 'qtranslate' ) ) ?>
+            <small><?php printf( /* translators: %1$s: example of the format, %2$s: name of the choice. */ __( 'For example, format "%s" would do the same as the choice "%s".', 'qtranslate' ), esc_html( '%f<span>%n</span>' ), __( 'Text and Image', 'qtranslate' ) ) ?>
                 &nbsp;
                 <?php _e( 'An appropriate custom CSS is expected to be provided in this case.', 'qtranslate' ) ?></small>
         </p>
@@ -181,7 +182,7 @@ class qTranslateXWidget extends WP_Widget {
                                                                                  name="<?php echo $this->get_field_name( 'widget-css-on' ) ?>" <?php checked( $widget_css_on ) ?>/><?php echo __( 'Widget CSS:', 'qtranslate' ) ?>
             </label><br/><textarea class="widefat" rows="6" name="<?php echo $this->get_field_name( 'widget-css' ) ?>"
                                    id="<?php echo $this->get_field_id( 'widget-css' ) ?>"><?php echo esc_attr( $widget_css ) ?></textarea><br/>
-            <small><?php echo __( 'To reset to default, clear the text.', 'qtranslate' ) . ' ' . __( 'To disable this inline CSS, clear the check box.', 'qtranslate' ) . ' ' . sprintf( __( 'Other common CSS block for flag classes "%s" is loaded in the head of HTML and can be controlled with option "%s".', 'qtranslate' ), 'qtranxs_flag_xx', __( 'Head inline CSS', 'qtranslate' ) ) ?></small>
+            <small><?php echo __( 'To reset to default, clear the text.', 'qtranslate' ) . ' ' . __( 'To disable this inline CSS, clear the check box.', 'qtranslate' ) . ' ' . sprintf( /* translators: %1$s: CSS class of the flag, %2$s: option name. */ __( 'Other common CSS block for flag classes "%s" is loaded in the head of HTML and can be controlled with option "%s".', 'qtranslate' ), 'qtranxs_flag_xx', __( 'Head inline CSS', 'qtranslate' ) ) ?></small>
         </p>
         <?php
     }

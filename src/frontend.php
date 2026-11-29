@@ -258,6 +258,7 @@ function qtranxf_add_language_menu_item( &$items, &$menu_order, &$itemid, $key, 
     if ( $topflag ) {
         if ( ! empty( $item->title ) ) {
             if ( $colon ) {
+                // translators: %s: menu item title.
                 $item->title = sprintf( __( '%s:', 'qtranslate' ), $item->title );
             }    // translators: Colon after a title. For example, in top item of Language Menu.
             $item->title .= '&nbsp;';

@@ -154,7 +154,9 @@ function qtranxf_admin_init() {
         // For now, it triggers a warning that can't really be dismissed (generic warnings are not persistently dismissed in options).
         if ( isset( $q_config['use_strftime'] ) ) {
             if ( $q_config['use_strftime'] != QTX_DATE_WP && ! class_exists( 'IntlDateFormatter' ) ) {
+                // translators: %s: option name.
                 $warning = sprintf( __( 'The value set for option "%s" cannot be used.', 'qtranslate' ), __( 'Date / Time Conversion', 'qtranslate' ) ) . ' ';
+                // translators: %1$s: URL of the PHP class documentation, %2$s: class name, %3$s: URL of the PHP extension documentation, %4$s: extension name.
                 $warning .= sprintf( __( 'Class not found: <a href="%s">%s</a> likely due to missing PHP extension: <a href="%s">%s</a>.', 'qtranslate' ),
                     'https://www.php.net/manual/en/class.intldateformatter.php', '`IntlDateFormatter`',
                     'https://www.php.net/manual/en/intl.setup.php', '`Intl`' );
@@ -350,6 +352,7 @@ function qtranxf_get_admin_page_config_post_type( $post_type ) {
                     }
                 }
                 unset( $page_config['js'][ $key ] );
+                // translators: %1$s: script file path, %2$s: script handle.
                 qtranxf_error_log( sprintf( __( 'Could not find script file "%s" for handle "%s".', 'qtranslate' ), $src, $js['handle'] ) );
             }
         }
@@ -663,8 +666,10 @@ function qtranxf_nav_menu_metabox( $object ) {
 				<?php
                 echo __( 'Menu item added is replaced with a drop-down menu of available languages, when menu is rendered.', 'qtranslate' );
                 echo ' ';
+                // translators: %1$s: CSS classes of the language menu, %2$s: CSS class of the language menu item, %3$s: language code placeholder, %4$s: field name.
                 printf( __( 'The rendered menu items have CSS classes %s and %s ("%s" is a language code), which can be defined in theme style, if desired. The label of language menu can also be customized via field "%s" in the menu configuration.', 'qtranslate' ), '.qtranxs-lang-menu, .qtranxs-lang-menu-xx, .qtranxs-lang-menu-item', '.qtranxs-lang-menu-item-xx', 'xx', qtranxf_translate_wp( 'Navigation Label' ) );
                 echo ' ';
+                // translators: %1$s: field name, %2$s: opening link tag, %3$s: closing link tag.
                 printf( __( 'The field "%s" of inserted menu item allows additional configuration described in our %sWiki%s.', 'qtranslate' ), qtranxf_translate_wp( 'URL' ), '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/Front-language-switching#language-switcher-menu" target="_blank">', '</a>' ) ?>
 		</p>
 	</span>
@@ -794,6 +799,7 @@ function qtranxf_admin_home_url( $url, $path, $orig_scheme, $blog_id ): string {
 
 function qtranxf_admin_footer_text( $text ) {
     if ( qtranxf_admin_is_config_page() ) {
+        // translators: %s: plugin name.
         $msg  = sprintf( __( 'Thank you for using plugin %s!', 'qtranslate' ), '<strong>qTranslate&#8209;XT</strong>' );
         $text = '<span id="footer-thankyou">' . $msg . '</span>';
     }
@@ -803,6 +809,7 @@ function qtranxf_admin_footer_text( $text ) {
 
 function qtranxf_admin_footer_update( $text ) {
     if ( qtranxf_admin_is_config_page() ) {
+        // translators: %s: plugin version number.
         $text        = sprintf( __( 'Plugin Version %s', 'qtranslate' ), QTX_VERSION );
         $current     = get_site_transient( 'update_plugins' );
         $plugin_file = plugin_basename( QTRANSLATE_FILE );
@@ -814,6 +821,7 @@ function qtranxf_admin_footer_update( $text ) {
                 $url = admin_url( 'update-core.php' );
             }
             $text .= '&nbsp;<strong><a href="' . $url . '">';
+            // translators: %s: plugin version number.
             $text .= sprintf( _x( 'Get %s', '%s is a version number of a plugin. It is a shortcut for "Get version %s of such a such plugin."', 'qtranslate' ), $data->new_version );
             $text .= '</a></strong>';
         }

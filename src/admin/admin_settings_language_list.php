@@ -59,6 +59,7 @@ class QTX_Admin_Settings_Language_List extends WP_List_Table {
             } else {
                 $flag_url = $flag_location_url_def . $flag;
             }
+            // translators: %s: language name.
             $flag_item   = '<img src="' . $flag_url . '" alt="' . sprintf( __( '%s Flag', 'qtranslate' ), $language ) . '">';
             $locale_item = $q_config['locale'][ $lang ] ?? $locales[ $lang ] ?? '?';
 

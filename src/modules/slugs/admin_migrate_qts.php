@@ -28,7 +28,8 @@ function qtranxf_slugs_check_migrate_qts(): string {
         $like    = $wpdb->esc_like( $prefix ) . '%';
         $results = $wpdb->get_var( $wpdb->prepare( "SELECT count(*) FROM $table WHERE meta_key LIKE %s", $like ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
         if ( $results ) {
-            $msg[] = sprintf( __( "Found %d slugs from $table.", 'qtranslate' ), $results );
+            // translators: %1$d: number of slugs, %2$s: name of the database table.
+            $msg[] = sprintf( __( 'Found %d slugs from %s.', 'qtranslate' ), $results, $table );
         }
     };
 
@@ -69,6 +70,7 @@ function qtranxf_slugs_migrate_qts_meta( bool $db_commit ): string {
 
         $count_qts = $wpdb->get_var( $wpdb->prepare( "SELECT count(*) FROM $table WHERE meta_key LIKE %s", $old_like ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
         if ( ! $count_qts ) {
+            // translators: %s: name of the database table.
             $msg[] = sprintf( __( "No slugs to migrate from %s.", 'qtranslate' ), $table );
 
             return;
@@ -76,14 +78,18 @@ function qtranxf_slugs_migrate_qts_meta( bool $db_commit ): string {
         // Find the related post_id/term_id to delete (not meta_id), to ensure the migrated slugs replace the whole existing groups.
         if ( $db_commit ) {
             $results = $wpdb->query( $wpdb->prepare( "DELETE FROM $table WHERE meta_key LIKE %s AND $colid IN ( SELECT * FROM ( SELECT DISTINCT($colid) FROM $table WHERE meta_key LIKE %s ) AS M )", $new_like, $old_like ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            // translators: %1$d: number of slugs, %2$s: name of the database table, %3$s: meta key prefix.
             $msg[]   = sprintf( __( "Deleted %d slugs from %s (%s).", 'qtranslate' ), $results ?: 0, $table, $new_prefix );
             // Rename meta keys.
             $results = $wpdb->query( $wpdb->prepare( "UPDATE $table SET meta_key = REPLACE(meta_key, %s, %s) WHERE meta_key LIKE %s", $old_prefix, $new_prefix, $old_like ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            // translators: %1$d: number of slugs, %2$s: name of the database table, %3$s: meta key prefix.
             $msg[]   = sprintf( __( "Migrated %d slugs from %s (%s).", 'qtranslate' ), $results ?: 0, $table, $old_prefix );
         } else {
             // Dry-run mode: show how many slugs are to be deleted and migrated, no change in DB.
             $results = $wpdb->get_var( $wpdb->prepare( "SELECT count(*) FROM $table WHERE meta_key LIKE %s AND $colid IN ( SELECT DISTINCT($colid) FROM $table WHERE meta_key LIKE %s )", $new_like, $old_like ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            // translators: %1$d: number of slugs, %2$s: name of the database table, %3$s: meta key prefix.
             $msg[]   = sprintf( __( "Deleted %d slugs from %s (%s).", 'qtranslate' ), $results ?: 0, $table, $new_prefix );
+            // translators: %1$d: number of slugs, %2$s: name of the database table, %3$s: meta key prefix.
             $msg[]   = sprintf( __( "Migrated %d slugs from %s (%s).", 'qtranslate' ), $count_qts, $table, $old_prefix );
         }
     };
@@ -116,6 +122,7 @@ function qtranxf_slugs_migrate_qts_options( bool $db_commit ): string {
         if ( $db_commit ) {
             delete_option( QTX_OPTIONS_MODULE_SLUGS );
         }
+        // translators: %d: number of types.
         $msg[] = sprintf( __( "Deleted %d types from options.", 'qtranslate' ), count( $old_options ) );
     }
 
@@ -135,6 +142,7 @@ function qtranxf_slugs_migrate_qts_options( bool $db_commit ): string {
             flush_rewrite_rules();
         }
     }
+    // translators: %d: number of types.
     $msg[] = sprintf( __( "Migrated %d types from options.", 'qtranslate' ), count( $new_options ) );
 
     return implode( '<br/>', $msg );
