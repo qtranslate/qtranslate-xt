@@ -77,9 +77,11 @@ function qtranxf_slugs_uninstall(): void {
     foreach ( $q_config['enabled_languages'] as $lang ) {
         $meta_keys[] = QTX_SLUGS_META_PREFIX . $lang;
     }
-    $meta_keys = "'" . implode( "','", $meta_keys ) . "'";
-    $wpdb->query( "DELETE from $wpdb->postmeta WHERE meta_key IN ($meta_keys)" );
-    $wpdb->query( "DELETE from $wpdb->termmeta WHERE meta_key IN ($meta_keys)" );
+    if ( $meta_keys ) {
+        $placeholders = implode( ',', array_fill( 0, count( $meta_keys ), '%s' ) );
+        $wpdb->query( $wpdb->prepare( "DELETE FROM $wpdb->postmeta WHERE meta_key IN ($placeholders)", $meta_keys ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        $wpdb->query( $wpdb->prepare( "DELETE FROM $wpdb->termmeta WHERE meta_key IN ($placeholders)", $meta_keys ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+    }
 
     qtranxf_slugs_deactivate();
 
