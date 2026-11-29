@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
 /**
  * Locale-formatted strftime using \IntlDateFormatter (PHP 8.1 compatible)

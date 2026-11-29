@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
 /**
  * Add specific rewrites to handle API REST for the default language, when hidden in QTX_URL_PATH mode.
