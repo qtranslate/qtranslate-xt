@@ -134,8 +134,10 @@ class QTX_Admin_Module_Manager {
     public static function admin_notices(): void {
         $options_modules = get_option( QTX_OPTIONS_MODULES_STATE, array() );
         if ( empty( $options_modules ) ) {
+            // translators: %s: plugin name.
             $msg   = '<p>' . sprintf( __( 'Modules state undefined in %s. Please deactivate it and reactivate it again from the plugins page.', 'qtranslate' ), 'qTranslate&#8209;XT' ) . '</p>';
             $nonce = wp_create_nonce( 'deactivate-plugin_qtranslate-xt/qtranslate.php' );
+            // translators: %s: plugin name.
             $msg   .= '<p><a class="button" href="' . admin_url( 'plugins.php?action=deactivate&plugin=' . urlencode( 'qtranslate-xt/qtranslate.php' ) . '&plugin_status=all&paged=1&s&_wpnonce=' . $nonce ) . '"><strong>' . sprintf( __( 'Deactivate %s', 'qtranslate' ), 'qTranslate&#8209;XT' ) . '</strong></a></p>';
             echo '<div class="notice notice-warning is-dismissible">' . $msg . '</div>';
 
@@ -155,7 +157,9 @@ class QTX_Admin_Module_Manager {
                     $plugin_data         = get_plugin_data( WP_PLUGIN_DIR . '/' . $incompatible_plugin, false, true );
                     $plugin_name         = $plugin_data['Name'];
                     $url_deactivate      = esc_url( wp_nonce_url( admin_url( 'plugins.php?action=deactivate&plugin=' . urlencode( $incompatible_plugin ) ), 'deactivate-plugin_' . $incompatible_plugin ) );
+                    // translators: %1$s: name of the incompatible plugin, %2$s: name of the module, %3$s: plugin name.
                     $msg                 = '<p>' . sprintf( __( 'The plugin "%s" is incompatible with the module "%s" of %s. Please disable it.', 'qtranslate' ), $plugin_name, $module->name, 'qTranslate&#8209;XT' ) . '</p>';
+                    // translators: %s: name of the plugin.
                     $msg                 .= '<p><a class="button" href="' . $url_deactivate . '"><strong>' . sprintf( __( 'Deactivate plugin %s', 'qtranslate' ), $plugin_name ) . '</strong></a>';
                     echo '<div class="notice notice-warning is-dismissible">' . $msg . '</div>';
                     break;
@@ -166,6 +170,7 @@ class QTX_Admin_Module_Manager {
         }
         if ( ! empty( $active_modules ) && get_transient( 'qtranslate_notice_modules' ) ) {
             $msg_modules = '<ul><li>' . implode( '</li><li>', $active_modules ) . '</li></ul>';
+            // translators: %s: plugin name.
             $msg_infos   = '<p>' . sprintf( __( 'The following modules are now active in %s:', 'qtranslate' ), 'qTranslate&#8209;XT' ) . $msg_modules . '</p>';
             echo '<div class="notice notice-info is-dismissible">' . $msg_infos . '</div>';
             delete_transient( 'qtranslate_notice_modules' );

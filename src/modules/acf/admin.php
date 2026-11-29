@@ -388,6 +388,7 @@ class QTX_Module_Acf_Admin {
                 // TODO: retrieve the label for the language being edited.
                 $label = qtranxf_useCurrentLanguageIfNotFoundUseDefaultLanguage( $field['label'] );
 
+                // translators: %s: label of the field.
                 return '(' . $q_config['language_name'][ $key_language ] . ') ' . sprintf( __( '%s value is required', 'acf' ), $label );
             }
             // Validate with original ACF method.
