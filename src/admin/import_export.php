@@ -65,6 +65,7 @@ function qtranxf_migrate_import_mqtranslate(): void {
     qtranxf_migrate_import( 'mqTranslate', 'mqtranslate' );
     update_option( 'qtranslate_qtrans_compatibility', '1' );//since 3.1
     $nm = '<strong>mqTranslate</strong>';
+    // translators: %1$s: option name, %2$s: name of the imported plugin, %3$s: opening link tag, %4$s: closing link tag.
     qtranxf_add_warning( sprintf( __( 'Option "%s" has also been turned on, as the most common case for importing configuration from %s. You may turn it off manually if your setup does not require it. Refer to %sFAQ%s for more information.', 'qtranslate' ), __( 'Compatibility Functions', 'qtranslate' ), $nm, '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/FAQ#compatibility-functions" target="_blank">', '</a>' ) );
 }
 
@@ -83,13 +84,16 @@ function qtranxf_migrate_export_qtranslate_xp(): void {
 function qtranxf_migrate_import( string $plugin_name, string $name_from ): void {
     qtranxf_migrate_options_update( 'qtranslate', $name_from );
     $nm = '<strong>' . $plugin_name . '</strong>';
+    // translators: %1$s: name of the imported plugin, %2$s: plugin name.
     qtranxf_add_warning( sprintf( __( 'Applicable options and taxonomy names from plugin %s have been imported. Note that the multilingual content of posts, pages and other objects has not been altered during this operation. There is no additional operation needed to import content, since its format is compatible with %s.', 'qtranslate' ), $nm, 'qTranslate&#8209;XT' ) . ' ' . sprintf( __( 'It might be a good idea to review %smigration instructions%s, if you have not yet done so.', 'qtranslate' ), '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/Migration-Guide" target="_blank">', '</a>' ) );
+    // translators: %1$s: opening bold tag, %2$s: closing bold tag, %3$s: link to known issues, %4$s: name of the imported plugin, %5$s: legacy tag format, %6$s: name of the imported plugin, %7$s: link to the "Convert Database" option, %8$s: name of the imported plugin, %9$s: plugin name.
     qtranxf_add_warning( sprintf( __( '%sImportant%s: Before you start making edits to post and pages, please, make sure that both, your front site and admin back-end, work under this configuration. It may help to review "%s" and see if any of conflicting plugins mentioned there are used here. While the current content, coming from %s, is compatible with this plugin, the newly modified posts and pages will be saved with a new square-bracket-only encoding, which has a number of advantages comparing to former %s encoding. However, the new encoding is not straightforwardly compatible with %s and you will need an additional step available under "%s" option if you ever decide to go back to %s. Even with this additional conversion step, the 3rd-party plugins custom-stored data will not be auto-converted, but manual editing will still work. That is why it is advisable to create a test-copy of your site before making any further changes. In case you encounter a problem, please give us a chance to improve %s, send the login information to the test-copy of your site to %s along with a detailed step-by-step description of what is not working, and continue using your main site with %s meanwhile. It would also help, if you share a success story as well, either on %sthe forum%s, or via the same e-mail as mentioned above. Thank you very much for trying %s.', 'qtranslate' ), '<strong>', '</strong>', '<a href="https://github.com/qtranslate/qtranslate-xt/issues" target="_blank">' . 'Known Issues' . '</a>', $nm, 'qTranslate', $nm, '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/Migration-Guide#convert-database" target="_blank"><strong>' . __( 'Convert Database', 'qtranslate' ) . '</strong></a>', $nm, 'qTranslate&#8209;XT', '[no mail support]', $nm, '<a href="https://github.com/qTranslate/qtranslate-xt/issues">', '</a>', 'qTranslate&#8209;XT' ) . '<br/>' . __( 'This is a one-time message, which you will not see again, unless the same import is repeated.', 'qtranslate' ) );
 }
 
 function qtranxf_migrate_export( string $plugin_name, string $name_to ): void {
     qtranxf_migrate_options_copy( $name_to, 'qtranslate' );
     $nm = '<strong>' . $plugin_name . '</strong>';
+    // translators: %1$s: name of the plugin, %2$s: name of the plugin, %3$s: link to the "Convert Database" option, %4$s: name of the plugin.
     qtranxf_add_message( sprintf( __( 'Applicable options have been exported to plugin %s. If you have done some post or page updates after migrating from %s, then "%s" operation is also required to convert the content to "dual language tag" style in order for plugin %s to function.', 'qtranslate' ), $nm, $nm, '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/Migration-Guide/convert-database/" target="_blank"><strong>' . __( 'Convert Database', 'qtranslate' ) . '</strong></a>', $nm ) );
 }
 
@@ -177,8 +181,8 @@ function qtranxf_admin_section_import_export( string $request_uri ): void {
         <tr id="qtranslate-convert-database">
             <th scope="row"><?php _e( 'Convert Database', 'qtranslate' ) ?></th>
             <td>
-                <?php printf( __( 'If you are updating from qTranslate 1.x or Polyglot, <a href="%s">click here</a> to convert posts to the new language tag format.', 'qtranslate' ), $request_uri . '&convert=true#import' ) ?>
-                <?php printf( __( 'If you have installed qTranslate for the first time on a Wordpress with existing posts, you can either go through all your posts manually and save them in the correct language or <a href="%s">click here</a> to mark all existing posts as written in the default language.', 'qtranslate' ), $request_uri . '&markdefault=true#import' ) ?>
+                <?php printf( /* translators: %s: URL of the conversion action. */ __( 'If you are updating from qTranslate 1.x or Polyglot, <a href="%s">click here</a> to convert posts to the new language tag format.', 'qtranslate' ), $request_uri . '&convert=true#import' ) ?>
+                <?php printf( /* translators: %s: URL of the action marking posts in the default language. */ __( 'If you have installed qTranslate for the first time on a Wordpress with existing posts, you can either go through all your posts manually and save them in the correct language or <a href="%s">click here</a> to mark all existing posts as written in the default language.', 'qtranslate' ), $request_uri . '&markdefault=true#import' ) ?>
                 <?php _e( 'Both processes are <b>irreversible</b>! Be sure to make a full database backup before clicking one of the links.', 'qtranslate' ) ?>
                 <br/><br/>
                 <label for="qtranxs_convert_database_none"><input type="radio" name="convert_database"
@@ -189,7 +193,7 @@ function qtranxf_admin_section_import_export( string $request_uri ): void {
                                                                        id="qtranxs_convert_database_to_b_only"
                                                                        value="b_only"/>&nbsp;<?php echo __( 'Convert database to the "square bracket only" style.', 'qtranslate' ) ?>
                     <br/>
-                    <small><?php printf( __( 'The square bracket language tag %s only will be used as opposite to dual-tag (%s and %s) %s legacy database format. All string options and standard post and page fields will be uniformly encoded like %s.', 'qtranslate' ), '[:]', esc_html( '<!--:-->' ), '[:]', 'qTranslate', '"[:en]English[:de]Deutsch[:]"' ) ?></small>
+                    <small><?php printf( /* translators: %1$s: square bracket tag, %2$s: legacy dual tag, %3$s: square bracket tag, %4$s: legacy plugin name, %5$s: example of the encoding. */ __( 'The square bracket language tag %s only will be used as opposite to dual-tag (%s and %s) %s legacy database format. All string options and standard post and page fields will be uniformly encoded like %s.', 'qtranslate' ), '[:]', esc_html( '<!--:-->' ), '[:]', 'qTranslate', '"[:en]English[:de]Deutsch[:]"' ) ?></small>
                 </label><br/><br/>
                 <label for="qtranxs_convert_database_to_c_dual"><input type="radio" name="convert_database"
                                                                        id="qtranxs_convert_database_to_c_dual"
@@ -206,7 +210,7 @@ function qtranxf_admin_section_import_export( string $request_uri ): void {
                 <label for="qtranxs_db_split"><input type="radio" name="convert_database" id="qtranxs_db_split"
                                                      value="db_split"/>&nbsp;<?php echo __( 'Split database file by language.', 'qtranslate' ) ?>
                     &nbsp;
-                    <?php echo sprintf( __( 'Provide full file path to the input multilingual %s database file (the resulting %s files, named with language-based suffix, are saved in the same folder, where the input file is):', 'qtranslate' ), '.sql', '.sql' ) ?>
+                    <?php echo sprintf( /* translators: %1$s: file extension, %2$s: file extension. */ __( 'Provide full file path to the input multilingual %s database file (the resulting %s files, named with language-based suffix, are saved in the same folder, where the input file is):', 'qtranslate' ), '.sql', '.sql' ) ?>
                 </label><br/><input type="text" class="widefat" name="db_file" id="qtranxs_db_file"
                                     value="<?php if ( ! empty( $q_config['db_file'] ) ) {
                                         echo $q_config['db_file'];
@@ -216,7 +220,7 @@ function qtranxf_admin_section_import_export( string $request_uri ): void {
                             value="<?php if ( ! empty( $q_config['db_langs'] ) ) {
                                 echo $q_config['db_langs'];
                             } ?>"/><br/><br/>
-                <small><?php echo sprintf( __( 'In order to remove one or more languages from entire database, you may dump the database into a %s file, then run this procedure and upload one of the new clean %s files back to the server. A separate clean database will also be saved fir each excluded language.', 'qtranslate' ), '.sql', '.sql' )//.sprintf(__('%sRead more%s.', 'qtranslate'), '&nbsp;<a href="">', '</a>')
+                <small><?php echo sprintf( /* translators: %1$s: file extension, %2$s: file extension. */ __( 'In order to remove one or more languages from entire database, you may dump the database into a %s file, then run this procedure and upload one of the new clean %s files back to the server. A separate clean database will also be saved fir each excluded language.', 'qtranslate' ), '.sql', '.sql' )//.sprintf(__('%sRead more%s.', 'qtranslate'), '&nbsp;<a href="">', '</a>')
                     ?></small>
             </td>
         </tr>
@@ -226,6 +230,7 @@ function qtranxf_admin_section_import_export( string $request_uri ): void {
         <?php qtranxf_add_row_migrate( 'zTranslate', 'ztranslate', array( 'compatible' => true ) ) ?>
         <?php qtranxf_add_row_migrate( 'WPML Multilingual CMS', 'sitepress-multilingual-cms', array(
             'href' => 'https://wpml.org',
+            // translators: %s: link to the plugin.
             'text' => sprintf( __( 'Use plugin %s to import data.', 'qtranslate' ), '<a href="https://wordpress.org/plugins/w2q-wpml-to-qtranslate/" target="_blank">W2Q: WPML to qTranslate</a>' )
         ) ) ?>
         <?php do_action( 'qtranslate_add_row_migrate' ) ?>

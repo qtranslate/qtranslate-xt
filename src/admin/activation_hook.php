@@ -113,6 +113,7 @@ function qtranxf_load_config_files( array $json_files ): array {
         if ( file_exists( $full_path ) ) {
             $json_files[ $index ] = $full_path;
         } else {
+            // translators: %1$s: configuration file path, %2$s: link to the "Configuration Files" option.
             qtranxf_error_log( sprintf( __( 'Could not find file "%s" listed in option "%s".', 'qtranslate' ), '<strong>' . $config_file . '</strong>', '<a href="' . admin_url( 'options-general.php?page=qtranslate-xt#integration' ) . '">' . __( 'Configuration Files', 'qtranslate' ) . '</a>' ) . ' ' . __( 'Please, either put file in place or update the option.', 'qtranslate' ) . ' ' . sprintf( __( 'Once the problem is fixed, re-save the configuration by pressing button "%s" on plugin %ssettings page%s.', 'qtranslate' ), __( 'Save Changes', 'qtranslate' ), '<a href="' . admin_url( 'options-general.php?page=qtranslate-xt#integration' ) . '">', '</a>' ) );
             unset( $json_files[ $index ] );
         }
@@ -125,11 +126,13 @@ function qtranxf_load_config_files( array $json_files ): array {
     foreach ( $json_files as $config_file ) {
         $cfg_json = file_get_contents( $config_file );
         if ( ! $cfg_json ) {
+            // translators: %1$s: configuration file path, %2$s: link to the "Configuration Files" option.
             qtranxf_error_log( sprintf( __( 'Could not load file "%s" listed in option "%s".', 'qtranslate' ), '<strong>' . $config_file . '</strong>', '<a href="' . admin_url( 'options-general.php?page=qtranslate-xt#integration' ) . '">' . __( 'Configuration Files', 'qtranslate' ) . '</a>' ) . ' ' . __( 'Please, make sure the file is accessible and readable.', 'qtranslate' ) . ' ' . sprintf( __( 'Once the problem is fixed, re-save the configuration by pressing button "%s" on plugin %ssettings page%s.', 'qtranslate' ), __( 'Save Changes', 'qtranslate' ), '<a href="' . admin_url( 'options-general.php?page=qtranslate-xt#integration' ) . '">', '</a>' ) );
             break;
         }
         $cfg = json_decode( $cfg_json, true );
         if ( empty( $cfg ) || ! is_array( $cfg ) ) {
+            // translators: %1$s: file format (JSON), %2$s: configuration file path, %3$s: link to the "Configuration Files" option.
             qtranxf_error_log( sprintf( __( 'Could not parse %s file "%s" listed in option "%s".', 'qtranslate' ), 'JSON', '<strong>' . $config_file . '</strong>', '<a href="' . admin_url( 'options-general.php?page=qtranslate-xt#integration' ) . '">' . __( 'Configuration Files', 'qtranslate' ) . '</a>' ) . ' ' . __( 'Please, correct the syntax error in the file.', 'qtranslate' ) . ' ' . sprintf( __( 'Once the problem is fixed, re-save the configuration by pressing button "%s" on plugin %ssettings page%s.', 'qtranslate' ), __( 'Save Changes', 'qtranslate' ), '<a href="' . admin_url( 'options-general.php?page=qtranslate-xt#integration' ) . '">', '</a>' ) );
             break;
         }
@@ -174,8 +177,10 @@ function qtranxf_load_config_files( array $json_files ): array {
                 $warning_files[] = "$file : $deprecated_key";
             }
         }
+        // translators: %s: plugin name.
         $warning = sprintf( __( 'Deprecated configuration key(s) in %s:', 'qtranslate' ), 'qTranslate-XT' );
         $warning .= '<pre>' . implode( '<br>', $warning_files ) . '</pre>';
+        // translators: %s: link to the documentation.
         $warning .= sprintf( __( 'This configuration will become incompatible in next releases. For more information, see: %s.', 'qtranslate' ), '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/Custom-Javascript">Wiki Custom Javacsript</a>' );
         qtranxf_add_warning( $warning );
     }
@@ -720,6 +725,7 @@ function qtranxf_activation_hook(): void {
     if ( version_compare( PHP_VERSION, '7.4' ) < 0 ) {
         // Deactivate ourself
         load_plugin_textdomain( 'qtranslate', false, basename( QTRANSLATE_DIR ) . '/lang' );
+        // translators: %1$s: plugin link, %2$s: minimum PHP version, %3$s: current PHP version, %4$s: recommended PHP version.
         $msg = sprintf( __( 'Plugin %s requires PHP version %s at least. This server instance runs PHP version %s. A PHP version %s or higher is recommended. The plugin has not been activated.', 'qtranslate' ), qtranxf_get_plugin_link(), '7.4', PHP_VERSION, '8.4' );
         deactivate_plugins( plugin_basename( QTRANSLATE_FILE ) );
         wp_die( $msg );
