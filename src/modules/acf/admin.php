@@ -123,7 +123,7 @@ class QTX_Module_Acf_Admin {
             'underscore',
             'qtranslate-admin-main',
             'wp-hooks',
-        ), QTX_VERSION );
+        ), QTX_VERSION, true );
 
         wp_localize_script( 'qtranslate-acf', 'qTranslateModuleAcf', get_option( QTX_OPTIONS_MODULE_ACF, self::default_options() ) );
     }

@@ -62,8 +62,7 @@ function qtranxf_enqueue_scripts( array $jss ): void {
             if ( isset( $js['deps'] ) ) {
                 $deps = array_merge( $deps, $js['deps'] );
             }
-            wp_register_script( $handle, $url, $deps, $ver, true );
-            wp_enqueue_script( $handle );
+            wp_enqueue_script( $handle, $url, $deps, $ver, true );
             $deps[] = $handle;
         }
     }

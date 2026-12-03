@@ -321,3 +321,7 @@ function qtranxf_loadConfig() {
     _deprecated_function( __FUNCTION__, '3.10.0', 'qtranxf_load_config' );
     qtranxf_load_config();
 }
+
+function qtranxf_admin_footer() {
+    _deprecated_function( __FUNCTION__, '3.16.3' );
+}
