@@ -363,21 +363,20 @@ function qtranxf_get_admin_page_config_post_type( $post_type ) {
     return $page_config;
 }
 
-function qtranxf_admin_footer() {
+/**
+ * Get the JavaScript page config to be produced in the output for the client-side execution.
+ * This comopletes the specific page config with the admin parameters from the global config.
+ *
+ * @param $page_config array input page config.
+ *
+ * @return array
+ */
+function qtranxf_admin_get_page_config_js( $page_config ) {
     global $q_config;
-    $post_type   = qtranxf_post_type();
-    $page_config = qtranxf_get_admin_page_config_post_type( $post_type );
-    if ( empty( $page_config ) ) {
-        return;
-    }
-
-    // autosave script saves the active language only and messes it up later in a hard way
-    wp_dequeue_script( 'autosave' );
-    wp_deregister_script( 'autosave' );
 
     $config                = array();
     $config['page_config'] = $page_config;
-    unset( $config['page_config']['js'] );  // No need for javascript.
+    unset( $config['page_config']['js'] );  // Not needed in JavaScript client-side execution.
     // TODO missing 'term_name' ?
     $keys = array(
         'default_language',
@@ -451,26 +450,7 @@ function qtranxf_admin_footer() {
     $config = apply_filters_deprecated( 'qtranslate_admin_page_config', array( $config ), '3.14.0', '',
         'No clear use case, create a request on https://github.com/qtranslate/qtranslate-xt/issues if needed.' );
 
-    qtranxf_enqueue_scripts( $page_config['js'] );
-    ?>
-    <script>
-        // <![CDATA[
-        <?php
-        echo 'var qTranslateConfig=' . json_encode( $config ) . ';' . PHP_EOL;
-        // each script entry may define javascript code to be injected
-        foreach ( $page_config['js'] as $js ) {
-            if ( ! empty( $js['javascript'] ) ) {
-                echo $js['javascript'];
-            }
-        }
-        if ( $q_config['qtrans_compatibility'] ) {
-            echo 'qtrans_use = function(lang, text) { var result = qTranx.ml.splitLangs(text); return result[lang]; }' . PHP_EOL;
-        }
-        do_action( 'qtranslate_add_admin_footer_js' );
-        ?>
-        //]]>
-    </script>
-    <?php
+    return $config;
 }
 
 /**
@@ -563,6 +543,40 @@ function qtranxf_admin_enqueue_scripts() {
     if ( qtranxf_admin_is_config_page() ) {
         wp_enqueue_script( 'qtranslate-admin-options', plugins_url( 'dist/options.js', QTRANSLATE_FILE ), array( 'jquery' ), QTX_VERSION );
     }
+
+    // Retrieve the specific page config for the current post type.
+    $post_type   = qtranxf_post_type();
+    $page_config = qtranxf_get_admin_page_config_post_type( $post_type );
+    if ( empty( $page_config ) ) {
+        return;
+    }
+
+    // autosave script saves the active language only and messes it up later in a hard way
+    wp_dequeue_script( 'autosave' );
+    wp_deregister_script( 'autosave' );
+
+    qtranxf_enqueue_scripts( $page_config['js'] );
+    $config = qtranxf_admin_get_page_config_js( $page_config );
+    ?>
+    <script>
+        // <![CDATA[
+        <?php
+        echo 'var qTranslateConfig=' . json_encode( $config ) . ';' . PHP_EOL;
+        // each script entry may define javascript code to be injected
+        foreach ( $page_config['js'] as $js ) {
+            if ( ! empty( $js['javascript'] ) ) {
+                echo $js['javascript'];
+            }
+        }
+        if ( $q_config['qtrans_compatibility'] ) {
+            echo 'qtrans_use = function(lang, text) { var result = qTranx.ml.splitLangs(text); return result[lang]; }' . PHP_EOL;
+        }
+        do_action_deprecated( 'qtranslate_add_admin_footer_js', array( $config ), '3.16.3', '',
+            'No clear use case, create a request on https://github.com/qtranslate/qtranslate-xt/issues if needed.' );
+        ?>
+        //]]>
+    </script>
+    <?php
 }
 
 function qtranxf_customize_allowed_urls( $urls ) {
@@ -865,7 +879,6 @@ function qtranxf_admin_load() {
     add_action( 'plugins_loaded', 'qtranxf_collect_translations_posted', 5 );
     add_action( 'admin_init', 'qtranxf_admin_init', 2 );
     add_action( 'admin_enqueue_scripts', 'qtranxf_admin_enqueue_scripts' );
-    add_action( 'admin_footer', 'qtranxf_admin_footer', 999 );
     add_filter( 'admin_footer_text', 'qtranxf_admin_footer_text', 99 );
     add_filter( 'update_footer', 'qtranxf_admin_footer_update', 99 );
     add_action( 'wp_tiny_mce_init', 'qtranxf_admin_tiny_mce_init' );
