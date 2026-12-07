@@ -13,6 +13,12 @@ function qtranxf_edit_config(): void {
     if ( ! qtranxf_verify_nonce( 'qtranslate-x_configuration_form' ) ) {
         return;
     }
+    foreach ( array( 'convert', 'markdefault', 'delete', 'enable', 'disable', 'moveup', 'movedown' ) as $action ) {
+        if ( isset( $_GET[ $action ] ) ) {
+            check_admin_referer( 'qtranslate-x_configuration_form' );
+            break;
+        }
+    }
     // init some needed variables
     if ( ! isset( $q_config['url_info']['errors'] ) ) {
         $q_config['url_info']['errors'] = array();

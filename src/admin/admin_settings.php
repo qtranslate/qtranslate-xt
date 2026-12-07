@@ -342,12 +342,12 @@ class QTX_Admin_Settings {
                                 echo '<td><label title="' . $q_config['language_name'][ $language ] . '"><input type="radio" name="default_language" value="' . $language . '"';
                                 checked( $language, $q_config['default_language'] );
                                 echo ' />';
-                                echo ' <a href="' . add_query_arg( 'moveup', $language, $this->options_uri ) . '"><img src="' . $pluginurl . 'img/arrowup.png" alt="up" /></a>';
-                                echo ' <a href="' . add_query_arg( 'movedown', $language, $this->options_uri ) . '"><img src="' . $pluginurl . 'img/arrowdown.png" alt="down" /></a>';
+                                echo ' <a href="' . wp_nonce_url( add_query_arg( 'moveup', $language, $this->options_uri ), 'qtranslate-x_configuration_form' ) . '"><img src="' . $pluginurl . 'img/arrowup.png" alt="up" /></a>';
+                                echo ' <a href="' . wp_nonce_url( add_query_arg( 'movedown', $language, $this->options_uri ), 'qtranslate-x_configuration_form' ) . '"><img src="' . $pluginurl . 'img/arrowdown.png" alt="down" /></a>';
                                 echo ' <img src="' . $flag_location . $q_config['flag'][ $language ] . '" alt="' . $q_config['language_name'][ $language ] . '" /> ';
                                 echo ' ' . $q_config['language_name'][ $language ];
                                 echo '</label></td>';
-                                echo '<td>[:' . $language . ']</td><td><a href="' . $this->options_uri . '&edit=' . $language . '">' . __( 'Edit', 'qtranslate' ) . '</a></td><td><a href="' . $this->options_uri . '&disable=' . $language . '">' . __( 'Disable', 'qtranslate' ) . '</a></td>';
+                                echo '<td>[:' . $language . ']</td><td><a href="' . $this->options_uri . '&edit=' . $language . '">' . __( 'Edit', 'qtranslate' ) . '</a></td><td><a href="' . wp_nonce_url( $this->options_uri . '&disable=' . $language, 'qtranslate-x_configuration_form' ) . '">' . __( 'Disable', 'qtranslate' ) . '</a></td>';
                                 echo '</tr>' . PHP_EOL;
                             }
                             ?>
