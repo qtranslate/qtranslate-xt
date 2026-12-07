@@ -181,8 +181,8 @@ function qtranxf_admin_section_import_export( string $request_uri ): void {
         <tr id="qtranslate-convert-database">
             <th scope="row"><?php _e( 'Convert Database', 'qtranslate' ) ?></th>
             <td>
-                <?php printf( /* translators: %s: URL of the conversion action. */ __( 'If you are updating from qTranslate 1.x or Polyglot, <a href="%s">click here</a> to convert posts to the new language tag format.', 'qtranslate' ), $request_uri . '&convert=true#import' ) ?>
-                <?php printf( /* translators: %s: URL of the action marking posts in the default language. */ __( 'If you have installed qTranslate for the first time on a Wordpress with existing posts, you can either go through all your posts manually and save them in the correct language or <a href="%s">click here</a> to mark all existing posts as written in the default language.', 'qtranslate' ), $request_uri . '&markdefault=true#import' ) ?>
+                <?php printf( /* translators: %s: URL of the conversion action. */ __( 'If you are updating from qTranslate 1.x or Polyglot, <a href="%s">click here</a> to convert posts to the new language tag format.', 'qtranslate' ), wp_nonce_url( $request_uri . '&convert=true', 'qtranslate-x_configuration_form' ) . '#import' ) ?>
+                <?php printf( /* translators: %s: URL of the action marking posts in the default language. */ __( 'If you have installed qTranslate for the first time on a Wordpress with existing posts, you can either go through all your posts manually and save them in the correct language or <a href="%s">click here</a> to mark all existing posts as written in the default language.', 'qtranslate' ), wp_nonce_url( $request_uri . '&markdefault=true', 'qtranslate-x_configuration_form' ) . '#import' ) ?>
                 <?php _e( 'Both processes are <b>irreversible</b>! Be sure to make a full database backup before clicking one of the links.', 'qtranslate' ) ?>
                 <br/><br/>
                 <label for="qtranxs_convert_database_none"><input type="radio" name="convert_database"

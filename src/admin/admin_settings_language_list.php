@@ -71,13 +71,13 @@ class QTX_Admin_Settings_Language_List extends WP_List_Table {
                     $action = '<span class="disabled ' . $icon_disable . '"></span>';
                 } else {
                     $status = '<span class="dashicons dashicons-star-empty" title="' . esc_attr( __( 'Enabled', 'qtranslate' ) ) . '"></span>';
-                    $action = '<a class="edit" href="' . $options_uri . '&disable=' . $lang . '#languages" title="' . esc_attr( __( 'Disable', 'qtranslate' ) ) . '"><span class="' . $icon_disable . '"></span></a>';
+                    $action = '<a class="edit" href="' . wp_nonce_url( $options_uri . '&disable=' . $lang, 'qtranslate-x_configuration_form' ) . '#languages" title="' . esc_attr( __( 'Disable', 'qtranslate' ) ) . '"><span class="' . $icon_disable . '"></span></a>';
                 }
                 $action .= '<span class="disabled ' . $icon_enable . '"></span>';
             } else {
                 $status = '';
                 $action = '<span class="disabled ' . $icon_disable . '"></span>';
-                $action .= '<a class="edit" href="' . $options_uri . '&enable=' . $lang . '#languages" title="' . esc_attr( __( 'Enable', 'qtranslate' ) ) . '"><span class="' . $icon_enable . '"></span></a>';
+                $action .= '<a class="edit" href="' . wp_nonce_url( $options_uri . '&enable=' . $lang, 'qtranslate-x_configuration_form' ) . '#languages" title="' . esc_attr( __( 'Enable', 'qtranslate' ) ) . '"><span class="' . $icon_enable . '"></span></a>';
             }
 
             $edit = '<a class="edit" href="' . $options_uri . '&edit=' . $lang . '" title="' . esc_attr( __( 'Edit', 'qtranslate' ) ) . '"><span class="dashicons dashicons-edit"></span></a>';
@@ -87,7 +87,7 @@ class QTX_Admin_Settings_Language_List extends WP_List_Table {
             } else {
                 $label  = isset( $languages_predef[ $lang ] ) ? __( 'Reset', 'qtranslate' ) : __( 'Delete', 'qtranslate' );
                 $icon   = isset( $languages_predef[ $lang ] ) ? 'dashicons-undo' : 'dashicons-trash';
-                $stored = '<a class="delete" href="' . $options_uri . '&delete=' . $lang . '#languages" title="' . esc_attr( $label ) . '"><span class="dashicons ' . $icon . '"></span></a>';
+                $stored = '<a class="delete" href="' . wp_nonce_url( $options_uri . '&delete=' . $lang, 'qtranslate-x_configuration_form' ) . '#languages" title="' . esc_attr( $label ) . '"><span class="dashicons ' . $icon . '"></span></a>';
             }
 
             $data[] = array(
