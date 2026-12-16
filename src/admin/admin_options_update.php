@@ -135,9 +135,9 @@ function qtranxf_edit_config(): void {
             foreach ( $lang_props as $key => $value ) {
                 $b .= $key . ': ' . $value . PHP_EOL;
             }
-            $b          .= PHP_EOL . 'which should probably be used as a default preset on the plugin.' . PHP_EOL;
-            $b          .= PHP_EOL . 'Thank you very much!' . PHP_EOL;
-            $u          = 'qtranslateteam@gmail.com?subject=' . rawurlencode( $s ) . '&body=' . rawurlencode( $b );
+            $b .= PHP_EOL . 'which should probably be used as a default preset on the plugin.' . PHP_EOL;
+            $b .= PHP_EOL . 'Thank you very much!' . PHP_EOL;
+            $u = 'qtranslateteam@gmail.com?subject=' . rawurlencode( $s ) . '&body=' . rawurlencode( $b );
             // translators: %1$s: opening link tag (email), %2$s: closing link tag.
             $messages[] = sprintf( __( 'The new language properties have been saved. If you think these properties should be the preset default, please %ssend email%s to the development team.', 'qtranslate' ), '<a href="mailto:' . $u . '"><strong>', '</strong></a>' );
         }
@@ -885,7 +885,7 @@ function qtranxf_update_settings(): void {
             } else {
                 $_POST['json_custom_i18n_config'] = stripslashes( $_POST['json_custom_i18n_config'] );
                 // translators: %s: name of the field.
-                $errors[]                         = sprintf( __( 'Cannot parse JSON code in the field "%s".', 'qtranslate' ), __( 'Custom Configuration', 'qtranslate' ) );
+                $errors[] = sprintf( __( 'Cannot parse JSON code in the field "%s".', 'qtranslate' ), __( 'Custom Configuration', 'qtranslate' ) );
             }
         }
     }

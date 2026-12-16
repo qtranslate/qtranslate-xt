@@ -83,18 +83,18 @@ function qtranxf_slugs_migrate_qts_meta( bool $db_commit ): string {
         if ( $db_commit ) {
             $results = $wpdb->query( $wpdb->prepare( "DELETE FROM $table WHERE meta_key LIKE %s AND $colid IN ( SELECT * FROM ( SELECT DISTINCT($colid) FROM $table WHERE meta_key LIKE %s ) AS M )", $new_like, $old_like ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
             // translators: %1$d: number of slugs, %2$s: name of the database table, %3$s: meta key prefix.
-            $msg[]   = sprintf( __( "Deleted %d slugs from %s (%s).", 'qtranslate' ), $results ?: 0, $table, $new_prefix );
+            $msg[] = sprintf( __( "Deleted %d slugs from %s (%s).", 'qtranslate' ), $results ?: 0, $table, $new_prefix );
             // Rename meta keys.
             $results = $wpdb->query( $wpdb->prepare( "UPDATE $table SET meta_key = REPLACE(meta_key, %s, %s) WHERE meta_key LIKE %s", $old_prefix, $new_prefix, $old_like ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
             // translators: %1$d: number of slugs, %2$s: name of the database table, %3$s: meta key prefix.
-            $msg[]   = sprintf( __( "Migrated %d slugs from %s (%s).", 'qtranslate' ), $results ?: 0, $table, $old_prefix );
+            $msg[] = sprintf( __( "Migrated %d slugs from %s (%s).", 'qtranslate' ), $results ?: 0, $table, $old_prefix );
         } else {
             // Dry-run mode: show how many slugs are to be deleted and migrated, no change in DB.
             $results = $wpdb->get_var( $wpdb->prepare( "SELECT count(*) FROM $table WHERE meta_key LIKE %s AND $colid IN ( SELECT DISTINCT($colid) FROM $table WHERE meta_key LIKE %s )", $new_like, $old_like ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
             // translators: %1$d: number of slugs, %2$s: name of the database table, %3$s: meta key prefix.
-            $msg[]   = sprintf( __( "Deleted %d slugs from %s (%s).", 'qtranslate' ), $results ?: 0, $table, $new_prefix );
+            $msg[] = sprintf( __( "Deleted %d slugs from %s (%s).", 'qtranslate' ), $results ?: 0, $table, $new_prefix );
             // translators: %1$d: number of slugs, %2$s: name of the database table, %3$s: meta key prefix.
-            $msg[]   = sprintf( __( "Migrated %d slugs from %s (%s).", 'qtranslate' ), $count_qts, $table, $old_prefix );
+            $msg[] = sprintf( __( "Migrated %d slugs from %s (%s).", 'qtranslate' ), $count_qts, $table, $old_prefix );
         }
     };
 

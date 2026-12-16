@@ -171,7 +171,7 @@ function qtranxf_admin_notice_deactivate_plugin( $name, $plugin ): void {
         }
     }
     // translators: %1$s: opening link tag, %2$s: closing link tag.
-    $s   = '</p><p>' . sprintf( __( 'It might be a good idea to review %smigration instructions%s, if you have not yet done so.', 'qtranslate' ), '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/Migration-Guide/" target="_blank">', '</a>' ) . '</p><p><a class="button" href="">';
+    $s = '</p><p>' . sprintf( __( 'It might be a good idea to review %smigration instructions%s, if you have not yet done so.', 'qtranslate' ), '<a href="https://github.com/qtranslate/qtranslate-xt/wiki/Migration-Guide/" target="_blank">', '</a>' ) . '</p><p><a class="button" href="">';
     // translators: %1$s: link to this plugin, %2$s: link to the deactivated plugin.
     $msg = sprintf( __( 'Activation of plugin %s deactivated plugin %s since they cannot run simultaneously.', 'qtranslate' ), $qtxlink, $link ) . ' ';
     if ( $imported ) {
@@ -306,7 +306,7 @@ function qtranxf_admin_notices_deprecated_settings(): void {
         }
         if ( $setting_data['check'] ) {
             qtranxf_admin_notice_dismiss_script();
-            $message     = $title . '&nbsp;';
+            $message = $title . '&nbsp;';
             // translators: %s: label of the notice, e.g. "Warning".
             $message     .= sprintf( __( '%s:', 'qtranslate' ), '<strong>' . __( 'Warning', 'qtranslate' ) . '</strong>' ) . '&nbsp;';
             $section_url = $options_url . '#' . $setting_data['section'];
