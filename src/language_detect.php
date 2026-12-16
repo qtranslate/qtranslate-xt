@@ -12,7 +12,7 @@ function qtranxf_detect_language( array &$url_info ) {
         $siteinfo              = qtranxf_get_site_info();
         $url_info['path-base'] = $siteinfo['path'];
         if ( defined( 'WP_CLI' ) && WP_CLI ) {
-            // No request path under WP-CLI, e.g. when WP core lives in a subfolder (#1344)
+            // No request path under WP-CLI, e.g. when WP core lives in a subfolder
             qtranxf_complete_url_info_path( $url_info );
             $url_info['wp-path'] ??= '';
         }
