@@ -11,6 +11,11 @@ function qtranxf_detect_language( array &$url_info ) {
     if ( is_admin() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
         $siteinfo              = qtranxf_get_site_info();
         $url_info['path-base'] = $siteinfo['path'];
+        if ( defined( 'WP_CLI' ) && WP_CLI ) {
+            // No request path under WP-CLI, e.g. when WP core lives in a subfolder (#1344)
+            qtranxf_complete_url_info_path( $url_info );
+            $url_info['wp-path'] ??= '';
+        }
     } else {
         qtranxf_complete_url_info( $url_info );
         if ( ! isset( $url_info['path-base'] ) ) {
