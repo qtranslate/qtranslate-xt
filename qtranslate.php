@@ -3,7 +3,7 @@
  * Plugin Name: qTranslate-XT
  * Plugin URI: https://github.com/qtranslate/qtranslate-xt/
  * Description: Adds user-friendly multilingual content support, stored in single post.
- * Version: 3.16.2
+ * Version: 3.16.3
  * Requires at least: 5.0
  * Requires PHP: 7.4
  * Author: qTranslate Community
@@ -55,7 +55,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The constants defined below are designed as interface for other plugin integration.
  * @see https://github.com/qtranslate/qtranslate-xt/wiki/Integration-Guide/
  */
-const QTX_VERSION = '3.16.2';
+const QTX_VERSION = '3.16.3';
 
 if ( ! defined( 'QTRANSLATE_FILE' ) ) {
     define( 'QTRANSLATE_FILE', __FILE__ );

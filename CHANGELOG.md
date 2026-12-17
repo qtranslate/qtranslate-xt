@@ -1,3 +1,30 @@
+### 3.16.3
+
+Core
+* Fix Raw ML term names with initialized i18n_config (#1492)
+* Fix WP 7.1 compatibility headers and avoid `str_contains()` on WP<5.9 (#1506)
+* Fix WP-CLI crash when WP core lives in a subfolder (#1514)
+* Fix WP admin color fallback (#1491)
+* Require a nonce for GET configuration actions (#1513)
+* Refactor admin enqueue scripts sequence (#1511)
+  * Deprecate action `qtranslate_add_admin_footer_js`
+  * Deprecate function `qtranxf_admin_footer`
+* Use `gmdate()`, `wp_rand()` and document core string domain (#1509)
+* Prevent direct access to admin and module PHP files (#1508)
+* Prevent direct access to core PHP files (#1507)
+* Fix QTX_VERSION not bumped in 3.16.2 (#1502)
+
+Modules
+* Preserve Raw ML values in Yoast indexables (#1493)
+* Translate Yoast replacement variables (#1494)
+* Fix WooCommerce object cache (#1495)
+* Use prepared statements for slugs module SQL queries (#1505)
+* Fix ACF handle `qtranslate-acf` was enqueued with dependencies that are not registered: `qtranslate-admin-main` (#1510)
+
+Localization
+* Add translators comments to admin strings with placeholders (#1503)
+* Add translators comments to module strings and fix i18n literals (#1504)
+
 ### 3.16.2
 * Fix `str_starts_with` in admin notices (#1497)
 * Fix plugin activation with i18n config (#1483)
